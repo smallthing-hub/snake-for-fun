@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+  <meta name="theme-color" content="#452034">
+  <title>栗子贪吃蛇</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="forest.js"></script>
+  <script defer src="sprites.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <canvas id="landscape" aria-hidden="true"></canvas>
+  <canvas id="wind" aria-hidden="true"></canvas>
+  <main>
+    <h1><canvas id="title" width="144" height="26" aria-label="栗子贪吃蛇">栗子贪吃蛇</canvas></h1>
+    <section id="machine" aria-label="游戏区">
+      <canvas id="wood" aria-hidden="true"></canvas>
+      <header>
+        <div class="counter"><canvas id="nut" width="18" height="18"></canvas>得分<canvas id="score" width="25" height="9" aria-label="0"></canvas></div>
+        <b></b>
+        <div class="counter"><canvas id="cup" width="18" height="18"></canvas>最高<canvas id="best" width="25" height="9" aria-label="0"></canvas></div>
+        <button id="audio" class="icon" title="关闭音效" aria-label="关闭音效"><canvas width="16" height="16"></canvas></button>
+        <button id="pause" class="icon" title="暂停" aria-label="暂停" disabled><canvas width="16" height="16"></canvas></button>
+      </header>
+      <div id="field">
+        <canvas id="game" aria-label="控制小蛇吃栗子，每颗加一分，避开墙壁和自己的身体。"></canvas>
+        <div id="panel">
+          <div id="message" role="status"></div>
+          <button id="play"><canvas id="playArt" width="94" height="28" aria-hidden="true"></canvas><span>开始游戏</span></button>
+        </div>
+      </div>
+    </section>
+    <footer>
+      <div><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> 移动</div>
+      <div><kbd>空格</kbd> 暂停</div>
+      <div><kbd>R</kbd> 重玩</div>
+    </footer>
+    <nav aria-label="触屏控制">
+      <button data-key="ArrowUp" aria-label="向上">▲</button>
+      <button data-key="ArrowLeft" aria-label="向左">◀</button>
+      <button data-key="ArrowDown" aria-label="向下">▼</button>
+      <button data-key="ArrowRight" aria-label="向右">▶</button>
+      <button id="restart">重玩</button>
+    </nav>
+  </main>
+</body>
+</html>

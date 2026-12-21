@@ -1,0 +1,63 @@
+*{box-sizing:border-box}
+body{
+  margin:0;background:#faac65;color:#ffe9b2;height:100vh;height:100dvh;
+  display:grid;place-items:center;overflow:hidden;user-select:none;
+  font-family:"Microsoft YaHei","PingFang SC",sans-serif;font-weight:700;
+  -webkit-tap-highlight-color:transparent;touch-action:none
+}
+canvas{display:block;image-rendering:pixelated}
+#landscape,#wind,#wood{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative;width:min(94vw,100vh,1120px);width:min(94vw,100dvh,1120px);container-type:inline-size}
+h1{margin:0 auto 2.4cqw;width:62%;filter:drop-shadow(0 0.45cqw #93383655)}
+#title,#game,#playArt{width:100%;height:100%}
+#machine{position:relative;padding:1.9% 1.9% 2.4%;filter:drop-shadow(0 0.8cqw #210f2480)}
+header,.counter,button,footer,footer div,kbd,nav{display:flex;align-items:center;justify-content:center}
+header{position:relative;height:7.5cqw;padding:0 1.95cqw 0.45cqw;gap:1.3cqw;font-size:2.4cqw;letter-spacing:.09em;text-shadow:0 .32cqw #2d1120}
+.counter{gap:1.12cqw;white-space:nowrap}
+#nut,#cup{width:4.6cqw}
+#score,#best{width:7.7cqw;margin-left:.2cqw}
+header b{margin:0 1.4cqw;background:#2b1120;box-shadow:.25cqw 0 #a45536;height:3.5cqw;width:.32cqw}
+button{position:relative;background:none;color:inherit;border:0;padding:0;cursor:pointer;font:inherit;touch-action:manipulation}
+button:focus-visible{outline:.35cqw dashed white;outline-offset:.3cqw}
+button:disabled{cursor:default}
+button:enabled:hover{filter:brightness(1.12)}
+button:enabled:active{transform:translateY(.35cqw)}
+.icon{width:5cqw;height:5cqw}
+.icon canvas{width:100%}
+#audio{margin-left:auto}
+#field{position:relative;aspect-ratio:24/14;overflow:hidden;touch-action:none}
+#panel{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3cqw;background:#210e22b0;text-align:center}
+#panel[hidden],nav{display:none}
+#panel.ready{background:none;top:64%;bottom:auto}
+#panel.ready #message{display:none}
+#message{font-size:5.2cqw;text-shadow:0 .5cqw #41182a;letter-spacing:.1em}
+#message small{display:block;margin-top:1.2cqw;font-size:2.55cqw;color:#ffc353}
+#play{width:26cqw;color:#542112;font-size:3.05cqw;letter-spacing:.1em;text-shadow:0 .24cqw #fff695}
+#play span{position:absolute;left:25%;right:10%;top:13%;height:68%;display:grid;place-items:center}
+footer{gap:4.8cqw;font-size:2.05cqw;margin-top:3cqw;text-shadow:0 .27cqw #321327,0 0 .45cqw #210e22;letter-spacing:.08em}
+kbd,nav button{
+  background:#ffdfa0;color:#552035;font:bold 2.1cqw/1 'Microsoft YaHei',sans-serif;
+  min-width:3.3cqw;height:3.2cqw;padding:0 .55cqw;text-shadow:none;letter-spacing:0;
+  border-radius:.35cqw;box-shadow:inset 0 -.38cqw #dc874e,0 0 0 .26cqw #38162a,0 .32cqw #391929;
+  margin-right:.56cqw
+}
+kbd:last-child{margin-right:1.3cqw}
+footer div:nth-child(2) kbd{padding:0 1cqw;font-size:1.8cqw}
+.tall main{width:min(96vw,56dvh)}
+.tall #field{aspect-ratio:1}
+.tall h1{width:86%;margin-bottom:5cqw}
+.tall header{height:11cqw;font-size:3.4cqw;gap:1.6cqw;padding-inline:2cqw}
+.tall .counter{gap:1cqw}
+.tall header b{margin:0 .5cqw}
+.tall #score,.tall #best{width:10cqw}
+.tall #cup,.tall #nut{width:6.5cqw}
+.tall .icon{width:8cqw;height:8cqw}
+.tall #play{width:40cqw;font-size:4.8cqw}
+.tall #message{font-size:7cqw}
+.tall #message small{font-size:4.3cqw}
+.tall footer{display:none}
+.tall nav{display:grid;grid-template-columns:repeat(3,16cqw);grid-template-rows:repeat(2,12cqw);gap:1.8cqw;margin-top:5cqw;position:relative}
+nav button{width:100%;height:100%;font-size:5cqw;border-radius:1cqw;box-shadow:inset 0 -1cqw #d97e49,0 0 0 .7cqw #38162a,0 1cqw #391929}
+nav button:first-child{grid-column:2}
+nav button:nth-child(2){grid-column:1}
+#restart{position:absolute;right:1cqw;bottom:0;width:16cqw;height:12cqw;font-size:4cqw}
