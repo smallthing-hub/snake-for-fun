@@ -10,6 +10,9 @@
   <script defer src="sprites.js"></script>
   <script defer src="skins.js"></script>
   <script defer src="themes.js"></script>
+  <script defer src="records.js"></script>
+  <script defer src="profile.js"></script>
+  <script defer src="leaderboard.js"></script>
   <script defer src="game.js"></script>
 </head>
 <body>
@@ -17,11 +20,15 @@
   <canvas id="wind" aria-hidden="true"></canvas>
   <main>
     <h1><canvas id="title" width="144" height="26" aria-label="栗子贪吃蛇">栗子贪吃蛇</canvas></h1>
+    <button id="ranksButton" title="本机排行榜" aria-controls="ranks" aria-haspopup="dialog"><canvas width="24" height="18" aria-hidden="true"></canvas>排行榜</button>
     <section id="machine" aria-label="游戏区">
       <canvas id="wood" aria-hidden="true"></canvas>
       <header>
+        <button id="profileButton" aria-label="个人主页" aria-haspopup="dialog" aria-controls="profile" title="个人主页">
+          <canvas width="40" height="40" aria-hidden="true"></canvas><span>个人主页</span>
+        </button>
         <div class="counter" title="得分"><canvas id="nut" width="18" height="18" aria-hidden="true"></canvas><span>得分</span><canvas id="score" width="25" height="9" aria-label="0"></canvas></div>
-        <div class="counter" title="最高分"><canvas id="cup" width="18" height="18" aria-hidden="true"></canvas><span>最高</span><canvas id="best" width="25" height="9" aria-label="0"></canvas></div>
+        <button class="counter" id="bestButton" title="最高分 · 查看本机排行榜" aria-haspopup="dialog" aria-controls="ranks"><canvas id="cup" width="18" height="18" aria-hidden="true"></canvas><span>最高</span><canvas id="best" width="25" height="9" aria-label="0"></canvas></button>
         <div class="appearance" role="group" aria-label="外观设置">
           <button id="skinButton" aria-haspopup="dialog" aria-controls="gallery" aria-label="皮肤图鉴" title="皮肤图鉴"><canvas width="36" height="30"></canvas>皮肤<span>图鉴</span></button>
           <button id="themeButton" aria-haspopup="dialog" aria-controls="themes" aria-label="背景主题" title="背景主题"><canvas width="18" height="16"></canvas><span>背景</span>主题</button>
@@ -34,6 +41,7 @@
         <div id="panel">
           <div id="message" role="status"></div>
           <button id="play"><canvas id="playArt" width="94" height="28" aria-hidden="true"></canvas><span>开始游戏</span></button>
+          <button id="viewRank" aria-haspopup="dialog" aria-controls="ranks" hidden></button>
         </div>
       </div>
     </section>
@@ -50,6 +58,97 @@
       <button id="restart">重玩</button>
     </nav>
   </main>
+  <dialog id="profile" aria-labelledby="profileHeading">
+    <section class="player-card">
+      <div class="book-head">
+        <h2 id="profileHeading">个人主页</h2>
+        <button id="closeProfile" aria-label="关闭个人主页">×</button>
+      </div>
+      <div class="portrait">
+        <canvas id="profileScene" width="210" height="40" aria-hidden="true"></canvas>
+        <canvas id="playerAvatar" width="40" height="40" aria-hidden="true"></canvas>
+        <div class="player-summary">
+          <strong id="playerName" dir="auto"></strong>
+          <small id="playerCaption"></small>
+        </div>
+        <button id="editProfile" class="gold-btn">编辑资料</button>
+      </div>
+      <div id="profileView">
+        <dl class="player-stats">
+          <div><dt><canvas id="playerHigh" width="18" height="18"></canvas>最高得分</dt><dd id="playerBest"></dd></div>
+          <div><dt><canvas id="playerNut" width="18" height="18"></canvas>累计栗子</dt><dd id="playerTotal"></dd></div>
+          <div><dt><canvas id="playerPad" width="18" height="18"></canvas>完成局数</dt><dd id="playerGames"></dd></div>
+        </dl>
+        <div class="history-head">
+          <h3>最近对局</h3>
+          <div id="historyPages">
+            <button id="olderBack" aria-label="上一页">◀</button>
+            <span id="historyCount"></span>
+            <button id="olderNext" aria-label="下一页">▶</button>
+          </div>
+        </div>
+        <div class="history">
+          <div id="noGames">
+            <canvas width="64" height="24" aria-hidden="true"></canvas>
+            完成第一局，来这里看战绩吧！
+          </div>
+          <ol id="recentGames" aria-live="polite" aria-label="最近对局"></ol>
+        </div>
+      </div>
+      <form id="profileForm" hidden>
+        <label for="nickname">昵称 <small id="nicknameCount"></small></label>
+        <input id="nickname" autocomplete="off" required aria-describedby="nicknameCount" dir="auto">
+        <div class="avatar-label">选择头像</div>
+        <div id="avatarList" role="group" aria-label="选择头像"></div>
+        <div class="profile-actions">
+          <button type="button" id="cancelProfile">取消</button>
+          <button type="submit" id="saveProfile" class="gold-btn">保存资料</button>
+        </div>
+      </form>
+    </section>
+  </dialog>
+  <dialog id="ranks" aria-labelledby="rankHeading">
+    <div class="rank-head">
+      <h2 id="rankHeading"><canvas id="rankCup" width="18" height="18" aria-hidden="true"></canvas>本机排行榜</h2>
+      <button id="closeRanks" aria-label="关闭排行榜" autofocus>×</button>
+    </div>
+    <div class="rank-body">
+      <div class="rank-filters">
+        <div role="group" aria-label="时间范围">
+          <button data-period="all">总榜</button><button data-period="today">今日</button>
+        </div>
+        <div role="group" aria-label="棋盘尺寸">
+          <button data-cols="0">全部</button><button data-cols="24">24×14</button><button data-cols="16">16×16</button>
+        </div>
+      </div>
+      <div class="score-card">
+        <table aria-label="本机前十名">
+          <thead><tr><th>名次</th><th>玩家与皮肤</th><th>棋盘</th><th>时间</th><th>得分</th></tr></thead>
+          <tbody id="rankRows"></tbody>
+        </table>
+        <div id="rankEmpty">
+          <canvas width="58" height="36" aria-hidden="true"></canvas>
+          <strong>等你来上榜</strong>
+          <span></span>
+          <button id="rankAction"></button>
+        </div>
+      </div>
+      <div class="rank-caption">
+        <span>本机已完成对局前十名，同分先到者优先</span>
+        <div id="rankPager">
+          <button id="rankPrev" aria-label="上一页">◀</button>
+          <strong id="rankPage" aria-live="polite"></strong>
+          <button id="rankNext" aria-label="下一页">▶</button>
+        </div>
+      </div>
+      <form id="rankPlayer">
+        <label for="rankName">参赛昵称</label>
+        <input id="rankName" type="text" autocomplete="off" aria-describedby="rankHint" required>
+        <button>保存</button>
+      </form>
+      <div id="rankHint" role="status"></div>
+    </div>
+  </dialog>
   <dialog id="gallery" aria-labelledby="skinHeading">
     <div class="book">
       <div class="book-head"><h2 id="skinHeading">皮肤图鉴</h2><button id="closeBook" aria-label="关闭图鉴">×</button></div>

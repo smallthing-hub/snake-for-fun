@@ -172,7 +172,274 @@ body:has(#themes[open]) main{visibility:hidden}
   #backToBoard{padding:.7em}
   .turn-page{width:2.35em;height:2.7em}
 }
+
+/* Keep the player shortcut beside the title, including on phones. */
+#profileButton{
+  position:absolute;top:-13cqw;left:0;width:17cqw;height:7cqw;
+  font-size:2.2cqw;background:#873821;border:.38cqw solid #301224;
+  box-shadow:inset 0 .31cqw #ffc263,inset 0 -.55cqw #5b2121,0 .42cqw #301224;
+  border-radius:.7cqw;text-shadow:0 .23cqw #421528
+}
+#profileButton canvas{width:6cqw;margin-left:-.6cqw}
+.tall h1{width:72%}
+.tall #profileButton{top:-19cqw;width:12cqw;height:12cqw}
+.tall #profileButton canvas{width:100%;margin:0}
+.tall #profileButton span{display:none}
+@media (orientation:landscape) and (max-height:540px){
+  body #profileButton,.tall #profileButton{position:static;width:8.8cqw;height:8.8cqw}
+  #profileButton span{display:none}
+  #profileButton canvas{width:100%;margin:0}
+  .compact .appearance button{width:11.5cqw}
+  .compact .appearance canvas{display:none}
+}
+#profile{
+  width:min(93vw,690px,110dvh);container-type:inline-size;
+  padding:0;border:none;color:#ffeabc;background:none;overflow:visible
+}
+#profile::backdrop{background:#18091fba}
+#profile [hidden]{display:none}
+.player-card{
+  font-size:2.6cqw;padding:2.2cqw 4.4cqw 4.4cqw;
+  border:.6cqw solid #321224;border-radius:1.4cqw;
+  background:linear-gradient(#773128 0 10.7cqw,#412031 10.7cqw);
+  box-shadow:inset 0 0 0 .48cqw #ffbd53,inset 0 0 0 1.05cqw #bc5224,0 .8cqw #251323
+}
+.player-card .book-head{margin:0 0 3.1cqw}
+#profileHeading{
+  grid-column:2;margin:0;font-size:4cqw;line-height:6.8cqw;letter-spacing:.1em;
+  text-shadow:0 .43cqw #411528
+}
+#profileHeading::before,#profileHeading::after{content:'✦';margin:0 1.6cqw;color:#ffc946;font-size:.74em}
+#closeProfile,#historyPages button,#cancelProfile{
+  background:#974028;color:#fff1bd;box-shadow:inset 0 .35cqw #e98543,0 .45cqw #251024;
+  border:.32cqw solid #37121a;border-radius:.48cqw
+}
+#closeProfile{justify-self:end;font-size:4.2cqw;width:6cqw;height:6cqw}
+.portrait{
+  display:flex;position:relative;isolation:isolate;align-items:center;
+  padding:2.3cqw 2.8cqw;gap:2.7cqw;border-radius:.65cqw;overflow:hidden;
+  border:.36cqw solid #301322;box-shadow:0 .3cqw #7e4341
+}
+#profileScene,.portrait::after{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.portrait::after{content:'';z-index:-1;background:linear-gradient(90deg,#230f2255,#240f23aa 40%,#42162325)}
+#playerAvatar,#avatarList button,#recentGames canvas{
+  border:.38cqw solid #220e1c;
+  border-radius:.75cqw;box-shadow:0 .35cqw #21091c
+}
+#playerAvatar,#avatarList canvas,#recentGames canvas{background:linear-gradient(145deg,var(--tone),#24122a)}
+#playerAvatar{width:14cqw;border-color:#ffe183}
+.player-summary{min-width:0;flex:1;text-shadow:0 .32cqw #2c0c20,0 0 .32cqw #2c0c20}
+#playerName{display:block;overflow-wrap:anywhere;font-size:4.1cqw;color:#fff1c6}
+#playerCaption{display:block;margin-top:.55cqw;color:#ffe298;font-size:2.4cqw}
+.player-card .gold-btn{
+  padding:1.3cqw 2.2cqw 1.8cqw;color:#542010;background:#ffcd37;
+  box-shadow:inset 0 .42cqw #ffefa1,inset 0 -.7cqw #e67721,0 .5cqw #341421;
+  border-radius:.6cqw;border:.3cqw solid #5d1f22;white-space:nowrap
+}
+.player-stats{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6cqw;
+  text-align:center;margin:2.6cqw 0 2.1cqw
+}
+.player-stats div,.history{
+  background:#301927;border:.35cqw solid #240e1f;
+  border-radius:.65cqw;box-shadow:0 .28cqw #683442
+}
+.player-stats div{padding:1.2cqw 0}
+.player-stats dt{display:flex;align-items:center;justify-content:center;gap:.7cqw;font-size:2.4cqw}
+.player-stats canvas{width:4.4cqw}
+.player-stats dd{margin:.5cqw 0 0;color:#ffcd58;font-size:4.3cqw;line-height:1.1;overflow-wrap:anywhere}
+.history-head,#historyPages,.profile-actions{display:flex;align-items:center;gap:1.7cqw}
+.history-head{justify-content:space-between;min-height:5.6cqw;margin-bottom:1.2cqw}
+.history-head h3{margin:0;font-size:3cqw;border-left:.67cqw solid #ffb035;padding-left:1.3cqw;line-height:1.1}
+#historyPages{font-size:2.2cqw}
+#historyPages button{width:5.4cqw;height:5cqw;font-size:2cqw}
+#historyPages button:disabled,.gold-btn:disabled{opacity:.55}
+.history,#noGames{min-height:23cqw}
+#noGames{display:grid;align-content:center;justify-items:center;gap:1.4cqw;font-size:2.45cqw;color:#eac495}
+#noGames canvas{width:22cqw}
+#recentGames{list-style:none;margin:0;padding:0 2.4cqw}
+#recentGames li{
+  display:grid;grid-template-columns:5.7cqw 1fr 1fr 1.4fr 1fr;align-items:center;
+  gap:1.6cqw;height:7.6cqw;font-size:2.35cqw
+}
+#recentGames li+li{border-top:.3cqw solid #573040}
+#recentGames canvas{width:5.7cqw;box-shadow:none}
+#recentGames small,#recentGames time{font-size:2.25cqw;color:#e4b48f}
+#recentGames strong{text-align:right;color:#ffd266}
+#profileForm{padding:2.8cqw 0 1cqw}
+#profileForm label,.avatar-label{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.4cqw}
+#nicknameCount{color:#ffd188;font-size:.9em}
+#nickname{
+  font:inherit;font-size:max(16px,2.9cqw);width:100%;padding:1.35cqw 2cqw;
+  border:.32cqw solid #281121;background:#ffebbe;color:#51232a;border-radius:.65cqw;
+  box-shadow:inset 0 .48cqw #d88f57;margin-bottom:2.5cqw;user-select:text
+}
+#nickname:focus{outline:.35cqw solid #ffc534}
+#avatarList{display:grid;grid-template-columns:repeat(6,1fr);gap:1.9cqw}
+#avatarList button{overflow:hidden}
+#avatarList canvas{width:100%}
+#avatarList [aria-pressed=true]{border-color:#ffea92;box-shadow:0 0 0 .4cqw #ff9a24}
+.profile-actions{justify-content:center;margin-top:4cqw;gap:2.8cqw}
+.profile-actions button{width:25cqw;height:7.6cqw;font-size:3cqw}
+@media (max-width:540px) and (orientation:portrait){
+  #profile{width:min(95vw,76dvh)}
+  .player-card{font-size:3.5cqw;background:linear-gradient(#773128 0 14.5cqw,#412031 14.5cqw)}
+  .player-card .book-head{margin-bottom:4.6cqw}
+  #profileHeading{font-size:5.5cqw;line-height:10cqw}
+  #closeProfile{font-size:7cqw;width:10cqw;height:10cqw}
+  .portrait{padding-block:3.7cqw}
+  #playerAvatar{width:16cqw}
+  #playerName{font-size:5cqw}
+  #playerCaption{font-size:3.3cqw}
+  .player-stats div{padding:2.4cqw 0}
+  .player-stats dt,.player-card #noGames{font-size:3.35cqw}
+  .player-stats canvas{width:5.6cqw}
+  .player-stats dd{font-size:5.2cqw}
+  .history-head{min-height:9cqw;margin-bottom:2cqw}
+  .history-head h3{font-size:4cqw}
+  #historyPages{font-size:3cqw}
+  #historyPages button{width:9cqw;height:9cqw;font-size:3cqw}
+  .history,#noGames{min-height:37cqw}
+  #recentGames li{height:12.3cqw;grid-template-columns:8cqw 1fr 1.2fr 1fr;gap:1.3cqw;font-size:3.4cqw}
+  #recentGames canvas{width:8cqw}
+  #recentGames time{font-size:3.1cqw}
+  #recentGames small{display:none}
+  #avatarList{grid-template-columns:repeat(3,1fr);padding:0 7cqw;gap:2.5cqw}
+  #avatarList canvas{width:100%;height:17cqw;object-fit:contain}
+  .profile-actions button{width:32cqw;height:11cqw;font-size:4cqw}
+}
+
+/* The title has room for the leaderboard on the right and the profile on the left. */
+#ranksButton{
+  position:absolute;top:2.5cqw;right:1.9cqw;width:17cqw;height:7cqw;gap:.9cqw;
+  background:#873821;border:.38cqw solid #301224;border-radius:.7cqw;
+  box-shadow:inset 0 .31cqw #ffc263,inset 0 -.55cqw #5b2121,0 .42cqw #301224;
+  text-shadow:0 .3cqw #431422;font-size:2.2cqw;padding-bottom:.25cqw;z-index:1
+}
+#ranksButton canvas{width:5.3cqw}
+
+.tall #ranksButton{top:.9cqw;width:12cqw;height:12cqw;right:1.9cqw;font-size:0;gap:0}
+.tall #ranksButton canvas{width:8.3cqw}
+#bestButton{text-shadow:inherit}
+#viewRank{font-size:2.35cqw;letter-spacing:.04em;color:#ffe69d;text-shadow:0 .28cqw #341129;padding:.6cqw 1.9cqw;border:.22cqw solid #db8248;background:#582326;border-radius:.6cqw}
+.tall #viewRank{font-size:4cqw;padding:1cqw 3cqw}
+#viewRank[hidden],#ranks [hidden]{display:none}
+#ranks{
+  width:min(94vw,730px);max-height:94dvh;border:4px solid #e39442;padding:0;
+  border-radius:11px;background:#442033;color:#ffecc4;overflow:auto;
+  font-size:clamp(14px,2.15dvh,18px);
+  box-shadow:0 0 0 4px #301124,inset 0 0 0 2px #9e4020,0 8px #2a1021;
+  touch-action:pan-y;scrollbar-color:#b25b34 #3b1825
+}
+#ranks::backdrop{background:#200d21b8}
+#ranks button{border-radius:.25em;font-weight:bold;white-space:nowrap}
+#ranks button:focus-visible,#rankName:focus-visible{outline:2px dashed #fff5bd;outline-offset:2px}
+.rank-head{
+  display:flex;align-items:center;justify-content:center;
+  background:#7a3022;box-shadow:inset 0 3px #ffcd6a,0 3px #2f1122;
+  position:sticky;top:0;z-index:1;padding:.8em 0
+}
+#rankHeading{display:flex;align-items:center;gap:.48em;margin:0;letter-spacing:.12em;font-size:1.65em;line-height:1.3;text-shadow:0 .14em #43182b}
+#rankCup{width:1.28em}
+#closeRanks{position:absolute;right:.72em;background:#b5582e;box-shadow:inset 0 3px #f6924f,0 3px #3d1321;font:700 1.55em/1 sans-serif;width:1.4em;height:1.4em}
+.rank-body{padding:1.1em 1.35em .9em}
+.rank-filters,.rank-filters div,.rank-caption,#rankPager,#rankPlayer{display:flex;align-items:center;justify-content:space-between;gap:.45em}
+.rank-filters{margin-bottom:1em}
+.rank-filters div{background:#2b1220;box-shadow:0 .1em #8d4240;padding:.18em;border-radius:.3em;gap:.15em}
+.rank-filters button{padding:.5em 1.2em;color:#f6c594;font:inherit;font-size:.94em}
+.rank-filters button[aria-pressed=true],#rankPlayer button,#rankAction{
+  background:#ffcb43;color:#572017;box-shadow:inset 0 .16em #fff4a6,inset 0 -.22em #e47722,0 .14em #251023
+}
+.score-card{
+  border:2px solid #301120;border-radius:.4em;background:#351929;
+  box-shadow:0 2px #8b4240;position:relative;overflow:hidden
+}
+.score-card:has(#rankEmpty:not([hidden])),.rank-body:has(#rankPager:not([hidden])) .score-card{min-height:20.5em}
+#ranks table{border-spacing:0;text-align:center;width:100%;table-layout:fixed}
+#ranks th{background:#6e302d;color:#ffc98b;font-size:.85em;height:2.9em}
+#ranks th:first-child{width:11%}
+#ranks th:nth-child(2){width:40%;text-align:left;padding-left:.9em}
+#ranks th:nth-child(3){width:17%}
+#ranks tbody tr{background:#492334}
+#ranks tbody tr:nth-child(even){background:#401e30}
+#ranks tbody .this-run{background:#67302b;box-shadow:inset 4px 0 #ffca4d}
+#ranks td{height:3.55em;padding:.15em;font-variant-numeric:tabular-nums}
+#ranks td:first-child{color:#dfa379}
+#ranks .rank-identity{display:flex;align-items:center;gap:.6em;text-align:left}
+#ranks td div{min-width:0}
+#ranks td canvas{width:2.6em;flex:none}
+#ranks bdi,#ranks small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ranks small{color:#e8ab89;font-size:.75em;font-weight:500}
+#ranks .this-run small{color:#ffdb84}
+#ranks td:nth-child(3){color:#ecc7aa}
+#ranks td:last-child strong{font:900 1.32em monospace;color:#ffd24e}
+.medal{
+  display:inline-grid;place-items:center;width:1.82em;height:1.8em;
+  background:var(--medal);color:#4d1920;font:bold 1.05em monospace;
+  box-shadow:inset 0 .25em #fff7cb99,inset 0 -.27em #6f22374d;
+  clip-path:polygon(18% 0,82% 0,82% 12%,100% 12%,100% 84%,82% 84%,82% 100%,18% 100%,18% 84%,0 84%,0 12%,18% 12%)
+}
+.place-1{--medal:#ffca2c}
+.place-2{--medal:#c9dafa}
+.place-3{--medal:#e7975f}
+#rankEmpty{position:absolute;inset:2.5em 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6em}
+#rankEmpty canvas{width:8.5em}
+#rankEmpty strong{font-size:1.22em}
+#rankEmpty span{font-size:.85em;font-weight:500;color:#f7c698}
+#rankAction{padding:.48em 1.5em .64em;margin-top:.42em}
+.rank-caption{height:3.65em;font-size:.8em;color:#edba93;font-weight:500}
+#rankPager{white-space:nowrap}
+#rankPager button{width:2.25em;height:2.1em;background:#823721;color:#ffdd86}
+#rankPager button:disabled{opacity:.45}
+#rankPlayer{padding-top:.85em;border-top:2px solid #692e35;gap:.7em}
+#rankName{background:#301323;font:inherit;font-size:16px;color:#ffeab3;flex:auto;min-width:0;padding:.55em;border:2px solid #894431;border-radius:.32em;user-select:text}
+#rankPlayer label{white-space:nowrap}
+#rankPlayer button{padding:.52em 1.5em .66em}
+#rankHint{font-size:.74em;color:#ecba9a;font-weight:400;margin-top:.44em;text-align:center}
+@media(max-width:570px){
+  #ranks{font-size:clamp(12px,3.5vw,16px)}
+  .rank-body{padding:1em .55em}
+  .rank-filters button{padding:.68em .73em}
+  #ranks th:nth-child(2){width:35%}
+  #ranks th:first-child{width:13%}
+  #ranks .rank-identity{gap:.2em}
+  #ranks td canvas{width:2em}
+  #ranks td:nth-child(3){font-size:.92em}
+  #ranks th{font-size:.92em}
+  .rank-caption{height:4.4em}
+  #rankPager button{width:2.75em;height:2.9em}
+  #rankHint{font-size:.86em}
+}
+@media(max-height:540px) and (orientation:landscape){
+  #ranksButton{display:none}
+  #bestButton::after{content:'›';font-size:4cqw;color:#ffd26a}
+  #ranks{font-size:13px}
+  .rank-head{padding:.69em 0}
+  .rank-body{padding:.72em}
+  .rank-filters{margin-bottom:.65em}
+}
+@media(max-height:540px) and (min-width:660px) and (orientation:landscape){
+  #ranks{width:min(95vw,950px);max-width:none}
+  .rank-head{padding:.46em}
+  #rankHeading{font-size:1.36em}
+  #closeRanks{font-size:1.38em}
+  .rank-body{display:grid;grid-template-columns:14.5em minmax(0,1fr);grid-template-rows:auto auto 1fr auto;gap:.6em 1em}
+  .rank-filters{flex-direction:column;align-items:stretch;margin:0}
+  .rank-filters button{padding:.58em .35em;flex:1}
+  .score-card{grid-column:2;grid-row:1/4}
+  .rank-caption{grid-column:2;grid-row:4;height:2.9em;font-size:.94em}
+  #rankPlayer{grid-row:2;display:grid;grid-template-columns:1fr auto}
+  #rankPlayer label{grid-column:1/-1}
+  #rankPlayer button{padding:.8em .5em}
+  #rankName{width:100%;font-size:14px}
+  #rankHint{font-size:.94em;text-align:left}
+  #ranks td{height:3.1em}
+  .score-card:has(#rankEmpty:not([hidden])),.rank-body:has(#rankPager:not([hidden])) .score-card{min-height:18.4em}
+}
 </style>
+
+
+
 
 
 
@@ -184,11 +451,15 @@ body:has(#themes[open]) main{visibility:hidden}
   <canvas id="wind" aria-hidden="true"></canvas>
   <main>
     <h1><canvas id="title" width="144" height="26" aria-label="栗子贪吃蛇">栗子贪吃蛇</canvas></h1>
+    <button id="ranksButton" title="本机排行榜" aria-controls="ranks" aria-haspopup="dialog"><canvas width="24" height="18" aria-hidden="true"></canvas>排行榜</button>
     <section id="machine" aria-label="游戏区">
       <canvas id="wood" aria-hidden="true"></canvas>
       <header>
+        <button id="profileButton" aria-label="个人主页" aria-haspopup="dialog" aria-controls="profile" title="个人主页">
+          <canvas width="40" height="40" aria-hidden="true"></canvas><span>个人主页</span>
+        </button>
         <div class="counter" title="得分"><canvas id="nut" width="18" height="18" aria-hidden="true"></canvas><span>得分</span><canvas id="score" width="25" height="9" aria-label="0"></canvas></div>
-        <div class="counter" title="最高分"><canvas id="cup" width="18" height="18" aria-hidden="true"></canvas><span>最高</span><canvas id="best" width="25" height="9" aria-label="0"></canvas></div>
+        <button class="counter" id="bestButton" title="最高分 · 查看本机排行榜" aria-haspopup="dialog" aria-controls="ranks"><canvas id="cup" width="18" height="18" aria-hidden="true"></canvas><span>最高</span><canvas id="best" width="25" height="9" aria-label="0"></canvas></button>
         <div class="appearance" role="group" aria-label="外观设置">
           <button id="skinButton" aria-haspopup="dialog" aria-controls="gallery" aria-label="皮肤图鉴" title="皮肤图鉴"><canvas width="36" height="30"></canvas>皮肤<span>图鉴</span></button>
           <button id="themeButton" aria-haspopup="dialog" aria-controls="themes" aria-label="背景主题" title="背景主题"><canvas width="18" height="16"></canvas><span>背景</span>主题</button>
@@ -201,6 +472,7 @@ body:has(#themes[open]) main{visibility:hidden}
         <div id="panel">
           <div id="message" role="status"></div>
           <button id="play"><canvas id="playArt" width="94" height="28" aria-hidden="true"></canvas><span>开始游戏</span></button>
+          <button id="viewRank" aria-haspopup="dialog" aria-controls="ranks" hidden></button>
         </div>
       </div>
     </section>
@@ -217,6 +489,97 @@ body:has(#themes[open]) main{visibility:hidden}
       <button id="restart">重玩</button>
     </nav>
   </main>
+  <dialog id="profile" aria-labelledby="profileHeading">
+    <section class="player-card">
+      <div class="book-head">
+        <h2 id="profileHeading">个人主页</h2>
+        <button id="closeProfile" aria-label="关闭个人主页">×</button>
+      </div>
+      <div class="portrait">
+        <canvas id="profileScene" width="210" height="40" aria-hidden="true"></canvas>
+        <canvas id="playerAvatar" width="40" height="40" aria-hidden="true"></canvas>
+        <div class="player-summary">
+          <strong id="playerName" dir="auto"></strong>
+          <small id="playerCaption"></small>
+        </div>
+        <button id="editProfile" class="gold-btn">编辑资料</button>
+      </div>
+      <div id="profileView">
+        <dl class="player-stats">
+          <div><dt><canvas id="playerHigh" width="18" height="18"></canvas>最高得分</dt><dd id="playerBest"></dd></div>
+          <div><dt><canvas id="playerNut" width="18" height="18"></canvas>累计栗子</dt><dd id="playerTotal"></dd></div>
+          <div><dt><canvas id="playerPad" width="18" height="18"></canvas>完成局数</dt><dd id="playerGames"></dd></div>
+        </dl>
+        <div class="history-head">
+          <h3>最近对局</h3>
+          <div id="historyPages">
+            <button id="olderBack" aria-label="上一页">◀</button>
+            <span id="historyCount"></span>
+            <button id="olderNext" aria-label="下一页">▶</button>
+          </div>
+        </div>
+        <div class="history">
+          <div id="noGames">
+            <canvas width="64" height="24" aria-hidden="true"></canvas>
+            完成第一局，来这里看战绩吧！
+          </div>
+          <ol id="recentGames" aria-live="polite" aria-label="最近对局"></ol>
+        </div>
+      </div>
+      <form id="profileForm" hidden>
+        <label for="nickname">昵称 <small id="nicknameCount"></small></label>
+        <input id="nickname" autocomplete="off" required aria-describedby="nicknameCount" dir="auto">
+        <div class="avatar-label">选择头像</div>
+        <div id="avatarList" role="group" aria-label="选择头像"></div>
+        <div class="profile-actions">
+          <button type="button" id="cancelProfile">取消</button>
+          <button type="submit" id="saveProfile" class="gold-btn">保存资料</button>
+        </div>
+      </form>
+    </section>
+  </dialog>
+  <dialog id="ranks" aria-labelledby="rankHeading">
+    <div class="rank-head">
+      <h2 id="rankHeading"><canvas id="rankCup" width="18" height="18" aria-hidden="true"></canvas>本机排行榜</h2>
+      <button id="closeRanks" aria-label="关闭排行榜" autofocus>×</button>
+    </div>
+    <div class="rank-body">
+      <div class="rank-filters">
+        <div role="group" aria-label="时间范围">
+          <button data-period="all">总榜</button><button data-period="today">今日</button>
+        </div>
+        <div role="group" aria-label="棋盘尺寸">
+          <button data-cols="0">全部</button><button data-cols="24">24×14</button><button data-cols="16">16×16</button>
+        </div>
+      </div>
+      <div class="score-card">
+        <table aria-label="本机前十名">
+          <thead><tr><th>名次</th><th>玩家与皮肤</th><th>棋盘</th><th>时间</th><th>得分</th></tr></thead>
+          <tbody id="rankRows"></tbody>
+        </table>
+        <div id="rankEmpty">
+          <canvas width="58" height="36" aria-hidden="true"></canvas>
+          <strong>等你来上榜</strong>
+          <span></span>
+          <button id="rankAction"></button>
+        </div>
+      </div>
+      <div class="rank-caption">
+        <span>本机已完成对局前十名，同分先到者优先</span>
+        <div id="rankPager">
+          <button id="rankPrev" aria-label="上一页">◀</button>
+          <strong id="rankPage" aria-live="polite"></strong>
+          <button id="rankNext" aria-label="下一页">▶</button>
+        </div>
+      </div>
+      <form id="rankPlayer">
+        <label for="rankName">参赛昵称</label>
+        <input id="rankName" type="text" autocomplete="off" aria-describedby="rankHint" required>
+        <button>保存</button>
+      </form>
+      <div id="rankHint" role="status"></div>
+    </div>
+  </dialog>
   <dialog id="gallery" aria-labelledby="skinHeading">
     <div class="book">
       <div class="book-head"><h2 id="skinHeading">皮肤图鉴</h2><button id="closeBook" aria-label="关闭图鉴">×</button></div>
@@ -1133,6 +1496,417 @@ function setupThemes(){
 
 </script>
 <script>
+// One local player per browser storage area. Completed runs retain the name
+// and avatar used at the time, even when the player later edits the profile.
+const records=(()=>{
+  const key='chestnutRecords.v1'
+  const count=n=>Number.isSafeInteger(n)&&n>=0
+  function nameError(value){
+    const name=value.trim()
+    if(!/[^\s\p{Cf}\p{Cc}\p{M}]/u.test(name))return '请输入昵称'
+    return Array.from(name).length>12?'最多 12 个字符':''
+  }
+  const skinId=id=>skins.some(s=>s.id===id)?id:skins[0].id
+  const themeId=id=>themes.some(t=>t.id===id)?id:themes[0].id
+  const cleanName=value=>typeof value==='string'
+    ?Array.from(value.replace(/[\u0000-\u001f\u007f-\u009f\u200b\u202a-\u202e\u2066-\u2069]/g,'').trim()).slice(0,12).join('').trim()
+    :''
+  const player=data=>({name:cleanName(data?.name)||'栗子玩家',avatar:skinId(data?.avatar)})
+  const ranked=(a,b)=>b.score-a.score||a.time-b.time
+  const isToday=(run,day)=>new Date(run.time).toDateString()===day
+  const empty=()=>({player:player(),games:0,total:0,best:0,recent:[],leaders:[]})
+  let data=empty(),volatile=false
+
+  function readRuns(list){
+    if(!Array.isArray(list))return []
+    return list.filter(r=>r&&count(r.score)&&count(r.time)&&
+      ((r.cols===16&&r.rows===16)||(r.cols===24&&r.rows===14))&&
+      r.score<=r.cols*r.rows-9&&(r.result==='over'||r.result==='won')
+    ).map(r=>({...player(r),skin:skinId(r.skin),theme:themeId(r.theme),
+      score:r.score,time:r.time,cols:r.cols,rows:r.rows,result:r.result}))
+  }
+  function load(){
+    if(volatile)return
+    try{
+      const raw=JSON.parse(localStorage.getItem(key)||'null')
+      const next=empty()
+      if(raw){
+        next.player=player(raw.player)
+        for(const field of ['games','total','best'])if(count(raw[field]))next[field]=raw[field]
+        next.recent=readRuns(raw.recent).slice(0,10)
+        next.leaders=readRuns(raw.leaders).sort(ranked)
+      }
+      data=next
+    }catch{
+      // Keep the session usable if access is blocked or saved JSON is invalid.
+    }
+  }
+  function save(){
+    try{localStorage.setItem(key,JSON.stringify(data))}
+    catch{volatile=true}
+  }
+  load()
+  window.addEventListener('storage',event=>{
+    if(event.key===key||event.key===null)load()
+  })
+  function profile(){return {...data.player}}
+  function saveProfile(name,avatar){
+    load()
+    data.player=player({name:cleanName(name)||data.player.name,avatar:avatar??data.player.avatar})
+    save()
+    return profile()
+  }
+  function stats(){
+    const {games,total,best}=data
+    return {games,total,best}
+  }
+  function recent(){return data.recent.map(run=>({...run}))}
+  function top({today=false,cols=0}={}){
+    const day=new Date().toDateString()
+    return data.leaders.filter(run=>(!cols||run.cols===cols)&&(!today||isToday(run,day)))
+      .slice(0,10).map(run=>({...run}))
+  }
+  function finish(score,skin,theme,cols,rows,result){
+    load()
+    const run={...profile(),score,skin,theme,cols,rows,result,time:Date.now()}
+    data.games++
+    data.total+=score
+    data.best=Math.max(data.best,score)
+    data.recent=[run,...data.recent.slice(0,9)]
+
+    // The combined top ten is a subset of the two grid-specific lists.
+    // Retain at most 40 qualifying runs plus the ten most recent ones.
+    const day=new Date(run.time).toDateString()
+    const ordered=[...data.leaders,run].sort(ranked)
+    const keep=new Set()
+    for(const width of [16,24]){
+      const board=ordered.filter(entry=>entry.cols===width)
+      for(const entry of board.slice(0,10))keep.add(entry)
+      for(const entry of board.filter(r=>isToday(r,day)).slice(0,10))keep.add(entry)
+    }
+    data.leaders=ordered.filter(entry=>keep.has(entry))
+    save()
+    return {...run}
+  }
+  return {profile,saveProfile,nameError,stats,recent,top,finish}
+})()
+
+</script>
+<script>
+// The avatar is independent of the skin worn in the game.
+function setupProfile(){
+  const trigger=byId('profileButton'),dialog=byId('profile')
+  const form=byId('profileForm'),input=byId('nickname'),view=byId('profileView')
+  const pageSize=3
+  let draft,page=0
+
+  function avatar(canvas,id){
+    const skin=skins.find(s=>s.id===id)||skins[0]
+    const ctx=canvas.getContext('2d')
+    ctx.clearRect(0,0,40,40)
+    face(ctx,17,skin.hat?23:20,0,0,-1000,skin)
+    canvas.style.setProperty('--tone',skin.tone)
+  }
+  function badge(){
+    avatar(trigger.querySelector('canvas'),records.profile().avatar)
+  }
+  function portrait(player){
+    avatar(byId('playerAvatar'),player.avatar)
+    byId('playerName').textContent=player.name
+    byId('playerCaption').textContent=form.hidden?'本地玩家':'头像预览'
+    for(const button of byId('avatarList').children){
+      button.setAttribute('aria-pressed',String(button.dataset.id===player.avatar))
+    }
+  }
+  for(const skin of skins){
+    const button=document.createElement('button')
+    button.type='button'
+    button.title=button.ariaLabel=skin.name
+    button.dataset.id=skin.id
+    const canvas=document.createElement('canvas')
+    canvas.width=canvas.height=40
+    avatar(canvas,skin.id)
+    button.append(canvas)
+    button.onclick=()=>{
+      draft.avatar=skin.id
+      portrait(draft)
+    }
+    byId('avatarList').append(button)
+  }
+
+  const pad=value=>String(value).padStart(2,'0')
+  function gameRow(run){
+    const row=document.createElement('li')
+    const date=new Date(run.time)
+    const when=document.createElement('time')
+    when.textContent=pad(date.getMonth()+1)+'/'+pad(date.getDate())+' '+pad(date.getHours())+':'+pad(date.getMinutes())
+    when.title=date.toLocaleString('zh-CN')
+    const icon=document.createElement('canvas')
+    icon.width=icon.height=40
+    avatar(icon,run.skin)
+    icon.title=skins.find(s=>s.id===run.skin).name
+    const scene=document.createElement('span')
+    scene.textContent=themes.find(t=>t.id===run.theme).name
+    const grid=document.createElement('small')
+    grid.textContent=run.cols+'×'+run.rows
+    const points=document.createElement('strong')
+    points.textContent=(run.result==='won'?'通关 ':'')+run.score+' 分'
+    row.append(icon,scene,grid,when,points)
+    return row
+  }
+  function history(){
+    const runs=records.recent(),count=Math.ceil(runs.length/pageSize)
+    byId('noGames').hidden=runs.length!==0
+    byId('historyPages').hidden=count<=1
+    byId('olderBack').disabled=page===0
+    byId('olderNext').disabled=page>=count-1
+    byId('historyCount').textContent=(page+1)+' / '+count
+    const start=page*pageSize
+    byId('recentGames').replaceChildren(...runs.slice(start,start+pageSize).map(gameRow))
+  }
+  byId('olderBack').onclick=()=>{page--;history()}
+  byId('olderNext').onclick=()=>{page++;history()}
+
+  function overview(){
+    form.hidden=true
+    view.hidden=false
+    byId('profileHeading').textContent='个人主页'
+    byId('editProfile').hidden=false
+    portrait(records.profile())
+    const stats=records.stats()
+    byId('playerBest').textContent=Math.max(stats.best,best)
+    byId('playerTotal').textContent=stats.total
+    byId('playerGames').textContent=stats.games
+    history()
+    badge()
+  }
+  function editPreview(){
+    const name=input.value.trim()
+    const chars=Array.from(name)
+    const length=chars.length
+    const error=records.nameError(name)
+    input.setCustomValidity(error)
+    byId('nicknameCount').textContent=error||length+' / 12'
+    byId('saveProfile').disabled=!!error
+    draft.name=error?records.profile().name:name
+    portrait(draft)
+  }
+  input.oninput=editPreview
+  byId('editProfile').onclick=()=>{
+    draft=records.profile()
+    input.value=draft.name
+    form.hidden=false
+    view.hidden=true
+    byId('profileHeading').textContent='编辑资料'
+    byId('editProfile').hidden=true
+    editPreview()
+    input.focus()
+    input.select()
+  }
+  function leaveEdit(){
+    overview()
+    byId('editProfile').focus()
+  }
+  byId('cancelProfile').onclick=leaveEdit
+  form.onsubmit=event=>{
+    event.preventDefault()
+    records.saveProfile(input.value,draft.avatar)
+    leaveEdit()
+  }
+  dialog.oncancel=event=>{
+    if(!form.hidden){
+      event.preventDefault()
+      leaveEdit()
+    }
+  }
+  trigger.onclick=()=>{
+    if(state==='playing')change('paused')
+    const landscape=byId('landscape')
+    const ctx=byId('profileScene').getContext('2d')
+    ctx.imageSmoothingEnabled=false
+    ctx.drawImage(landscape,0,landscape.height*.34,landscape.width,landscape.height*.38,0,0,210,40)
+    page=0
+    overview()
+    dialog.showModal()
+  }
+  byId('closeProfile').onclick=()=>dialog.close()
+  window.addEventListener('storage',badge)
+
+  trophy(byId('playerHigh').getContext('2d'))
+  chestnut(byId('playerNut').getContext('2d'))
+  sprite(byId('playerPad').getContext('2d'),[
+    '...####...####....',
+    '..#wwww###wwww#...',
+    '.#wwwwwwwwwwwww#..',
+    '.#wwbwwwwwwrwww#..',
+    '#wwbbbwwwwrwwyw#..',
+    '#wwwbwwwwwwwywwww#',
+    '#wwwwwwwwwwwwwwww#',
+    '#wssssssssssssssw#',
+    '#ssss########ssss#',
+    '#sss#........#sss#',
+    '.###..........###.'
+  ],{'#':'#280e1b',w:'#fff1b9',b:'#512237',r:'#e24233',y:'#efb026',s:'#c27857'},0,4)
+  const ctx=byId('noGames').querySelector('canvas').getContext('2d')
+  chestnut(ctx,13,6)
+  chestnut(ctx,34,6)
+  chestnut(ctx,23,0)
+  sparkle(ctx,7,10)
+  sparkle(ctx,57,7)
+  badge()
+}
+
+</script>
+<script>
+// Show completed runs only. HUD best is independent and may include unfinished games.
+const leaderboard=(()=>{
+  const pageSize=5
+  const dialog=byId('ranks'),pager=byId('rankPager'),empty=byId('rankEmpty')
+  const name=byId('rankName'),hint=byId('rankHint')
+  const tip='1–12 个字符，保存后在下次结算时生效'
+  let today=false,width=0,page=0,latest=null
+
+  function podium(g,x,y){
+    for(const [left,height,color,light] of [[0,8,'#94a6d9','#e6edff'],[14,6,'#d96f45','#ffc987'],[7,13,'#ffa522','#fff6af']]){
+      bevel(g,ink,x+left,y-height,10,height)
+      rect(g,color,x+left+1,y-height+1,8,height-2)
+      rect(g,light,x+left+1,y-height+1,8,2)
+    }
+    sparkle(g,x+12,y-15)
+  }
+  function result(run){
+    latest=run
+    const top=records.top()
+    const index=top.findIndex(r=>r.time===run.time)
+    const title=index<0?'本机排行榜':index===0&&run.score>(top[1]?.score??0)
+      ?'✦ 总榜新纪录！':'本局总榜第 '+(index+1)+' 名'
+    byId('viewRank').textContent=title+'   ›'
+  }
+  function addCell(row,value){
+    const cell=row.insertCell()
+    cell.textContent=value
+    return cell
+  }
+  function addRow(run,place){
+    const tr=byId('rankRows').insertRow()
+    const isCurrent=latest?.time===run.time&&(state==='over'||state==='won')
+    if(isCurrent)tr.classList.add('this-run')
+    const badge=document.createElement('strong')
+    badge.textContent=place
+    if(place<=3)badge.className='medal place-'+place
+    addCell(tr,'').append(badge)
+    const player=document.createElement('div')
+    player.className='rank-identity'
+    addCell(tr,'').append(player)
+    const skin=skins.find(s=>s.id===run.skin)
+    const faceIcon=document.createElement('canvas')
+    faceIcon.width=36;faceIcon.height=36
+    face(faceIcon.getContext('2d'),15,22,0,0,-1000,skin)
+    const identity=document.createElement('div')
+    const nickname=document.createElement('bdi')
+    nickname.textContent=run.name
+    nickname.title=run.name
+    const caption=document.createElement('small')
+    caption.textContent=(isCurrent?'本局 · ':'')+skin.name
+    identity.append(nickname,caption)
+    player.append(faceIcon,identity)
+    addCell(tr,run.cols+'×'+run.rows)
+    const date=new Date(run.time)
+    const two=n=>String(n).padStart(2,'0')
+    const dateCell=addCell(tr,two(date.getMonth()+1)+'/'+two(date.getDate()))
+    dateCell.title=date.toLocaleString('zh-CN')
+    const time=document.createElement('small')
+    time.textContent=two(date.getHours())+':'+two(date.getMinutes())
+    dateCell.append(time)
+    const score=document.createElement('strong')
+    score.textContent=run.score
+    addCell(tr,'').append(score)
+  }
+  function update(){
+    for(const b of dialog.querySelectorAll('[data-period]')){
+      b.setAttribute('aria-pressed',String(today===(b.dataset.period==='today')))
+    }
+    for(const b of dialog.querySelectorAll('[data-cols]')){
+      b.setAttribute('aria-pressed',String(width===Number(b.dataset.cols)))
+    }
+    const list=records.top({today,cols:width})
+    const pages=Math.ceil(list.length/pageSize)
+    page=Math.max(0,Math.min(page,pages-1))
+    byId('rankRows').replaceChildren()
+    const start=page*pageSize
+    list.slice(start,start+pageSize).forEach((run,i)=>addRow(run,start+i+1))
+    pager.hidden=pages<=1
+    byId('rankPage').textContent=(page+1)+' / '+pages
+    byId('rankPrev').disabled=page===0
+    byId('rankNext').disabled=page===pages-1
+    empty.hidden=list.length>0
+    if(!list.length){
+      const filtered=today||width
+      empty.querySelector('strong').textContent=filtered?'暂无符合条件的对局':'等你来上榜'
+      empty.querySelector('span').textContent=filtered?'试试其他时间或棋盘尺寸':'完成一局，这里就会留下你的成绩'
+      byId('rankAction').textContent=filtered?'查看总榜':state==='paused'?'继续游戏':'开始游戏'
+    }
+  }
+  function resetFilters(){
+    today=false;width=0;page=0
+    update()
+  }
+  function open(){
+    if(state==='playing')change('paused')
+    resetFilters()
+    if(latest&&(state==='over'||state==='won')){
+      const rank=records.top().findIndex(r=>r.time===latest.time)
+      if(rank>=pageSize){page=1;update()}
+    }
+    name.value=records.profile().name
+    name.setCustomValidity('')
+    hint.textContent=tip
+    dialog.showModal()
+    dialog.scrollTop=0
+  }
+  function setup(){
+    podium(byId('ranksButton').querySelector('canvas').getContext('2d'),0,18)
+    trophy(byId('rankCup').getContext('2d'))
+    const picture=empty.querySelector('canvas').getContext('2d')
+    podium(picture,17,35)
+    sparkle(picture,7,16)
+    sparkle(picture,51,11)
+    chestnut(picture,20,0)
+    byId('ranksButton').onclick=byId('bestButton').onclick=byId('viewRank').onclick=open
+    byId('closeRanks').onclick=()=>dialog.close()
+    byId('rankAction').onclick=()=>{
+      if(today||width){resetFilters();return}
+      dialog.close()
+      start()
+    }
+    for(const b of dialog.querySelectorAll('[data-period]')){
+      b.onclick=()=>{today=b.dataset.period==='today';page=0;update()}
+    }
+    for(const b of dialog.querySelectorAll('[data-cols]')){
+      b.onclick=()=>{width=Number(b.dataset.cols);page=0;update()}
+    }
+    byId('rankPrev').onclick=()=>{page--;update()}
+    byId('rankNext').onclick=()=>{page++;update()}
+    name.oninput=()=>{name.setCustomValidity('');hint.textContent=tip}
+    byId('rankPlayer').onsubmit=e=>{
+      e.preventDefault()
+      const value=name.value.trim()
+      const error=records.nameError(value)
+      if(error){
+        name.setCustomValidity(error)
+        name.reportValidity()
+        return
+      }
+      name.value=records.saveProfile(value,records.profile().avatar).name
+      hint.textContent='昵称已保存，历史成绩保留原名'
+      name.blur()
+    }
+  }
+  return {setup,result}
+})()
+
+</script>
+<script>
 const field=byId('field'),canvas=byId('game'),g=canvas.getContext('2d')
 const step=20,dirs=[[1,0],[0,1],[-1,0],[0,-1]]
 const keys={ArrowRight:0,ArrowDown:1,ArrowLeft:2,ArrowUp:3,d:0,s:1,a:2,w:3}
@@ -1205,6 +1979,12 @@ function reset(){
   change('ready')
 }
 function change(next){
+  const finished=state==='playing'&&(next==='over'||next==='won')
+  byId('viewRank').hidden=!finished
+  if(finished){
+    const run=records.finish(score,activeSkin.id,selectedTheme.id,cols,rows,next)
+    leaderboard.result(run)
+  }
   state=next
   const ready=next==='ready',playing=next==='playing',paused=next==='paused'
   panel.hidden=playing;panel.classList.toggle('ready',ready)
@@ -1355,6 +2135,8 @@ window.addEventListener('resize',()=>{
 })
 setupThemes()
 setupGallery()
+setupProfile()
+leaderboard.setup()
 titleArt()
 chestnut(byId('nut').getContext('2d'))
 trophy(byId('cup').getContext('2d'))

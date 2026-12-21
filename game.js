@@ -70,6 +70,12 @@ function reset(){
   change('ready')
 }
 function change(next){
+  const finished=state==='playing'&&(next==='over'||next==='won')
+  byId('viewRank').hidden=!finished
+  if(finished){
+    const run=records.finish(score,activeSkin.id,selectedTheme.id,cols,rows,next)
+    leaderboard.result(run)
+  }
   state=next
   const ready=next==='ready',playing=next==='playing',paused=next==='paused'
   panel.hidden=playing;panel.classList.toggle('ready',ready)
@@ -220,6 +226,8 @@ window.addEventListener('resize',()=>{
 })
 setupThemes()
 setupGallery()
+setupProfile()
+leaderboard.setup()
 titleArt()
 chestnut(byId('nut').getContext('2d'))
 trophy(byId('cup').getContext('2d'))
