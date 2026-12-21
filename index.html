@@ -8,6 +8,8 @@
   <link rel="stylesheet" href="style.css">
   <script defer src="forest.js"></script>
   <script defer src="sprites.js"></script>
+  <script defer src="skins.js"></script>
+  <script defer src="themes.js"></script>
   <script defer src="game.js"></script>
 </head>
 <body>
@@ -18,9 +20,12 @@
     <section id="machine" aria-label="游戏区">
       <canvas id="wood" aria-hidden="true"></canvas>
       <header>
-        <div class="counter"><canvas id="nut" width="18" height="18"></canvas>得分<canvas id="score" width="25" height="9" aria-label="0"></canvas></div>
-        <b></b>
-        <div class="counter"><canvas id="cup" width="18" height="18"></canvas>最高<canvas id="best" width="25" height="9" aria-label="0"></canvas></div>
+        <div class="counter" title="得分"><canvas id="nut" width="18" height="18" aria-hidden="true"></canvas><span>得分</span><canvas id="score" width="25" height="9" aria-label="0"></canvas></div>
+        <div class="counter" title="最高分"><canvas id="cup" width="18" height="18" aria-hidden="true"></canvas><span>最高</span><canvas id="best" width="25" height="9" aria-label="0"></canvas></div>
+        <div class="appearance" role="group" aria-label="外观设置">
+          <button id="skinButton" aria-haspopup="dialog" aria-controls="gallery" aria-label="皮肤图鉴" title="皮肤图鉴"><canvas width="36" height="30"></canvas>皮肤<span>图鉴</span></button>
+          <button id="themeButton" aria-haspopup="dialog" aria-controls="themes" aria-label="背景主题" title="背景主题"><canvas width="18" height="16"></canvas><span>背景</span>主题</button>
+        </div>
         <button id="audio" class="icon" title="关闭音效" aria-label="关闭音效"><canvas width="16" height="16"></canvas></button>
         <button id="pause" class="icon" title="暂停" aria-label="暂停" disabled><canvas width="16" height="16"></canvas></button>
       </header>
@@ -45,5 +50,31 @@
       <button id="restart">重玩</button>
     </nav>
   </main>
+  <dialog id="gallery" aria-labelledby="skinHeading">
+    <div class="book">
+      <div class="book-head"><h2 id="skinHeading">皮肤图鉴</h2><button id="closeBook" aria-label="关闭图鉴">×</button></div>
+      <div class="collection" aria-label="选择皮肤"></div>
+      <div class="skin-info">
+        <div aria-live="polite"><strong id="skinName"></strong><div id="skinStory"></div></div>
+        <button id="wear"></button>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="themes" aria-labelledby="themeHeading">
+    <div class="theme-header">
+      <button id="backToBoard" aria-label="返回游戏，放弃预览">‹ 返回</button>
+      <h2 id="themeHeading">背景主题</h2>
+      <span id="themeCount"></span>
+    </div>
+    <button id="previousTheme" class="turn-page" aria-label="上一张主题">◀</button>
+    <button id="nextTheme" class="turn-page" aria-label="下一张主题">▶</button>
+    <div class="theme-footer">
+      <div>
+        <h3 id="sceneName" aria-live="polite"></h3>
+        <div id="themePages" aria-label="主题分页"></div>
+      </div>
+      <button id="applyTheme"></button>
+    </div>
+  </dialog>
 </body>
 </html>

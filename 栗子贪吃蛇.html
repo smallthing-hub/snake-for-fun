@@ -20,11 +20,12 @@ h1{margin:0 auto 2.4cqw;width:62%;filter:drop-shadow(0 0.45cqw #93383655)}
 #title,#game,#playArt{width:100%;height:100%}
 #machine{position:relative;padding:1.9% 1.9% 2.4%;filter:drop-shadow(0 0.8cqw #210f2480)}
 header,.counter,button,footer,footer div,kbd,nav{display:flex;align-items:center;justify-content:center}
-header{position:relative;height:7.5cqw;padding:0 1.95cqw 0.45cqw;gap:1.3cqw;font-size:2.4cqw;letter-spacing:.09em;text-shadow:0 .32cqw #2d1120}
-.counter{gap:1.12cqw;white-space:nowrap}
+header{position:relative;height:7.5cqw;padding:0 1.6cqw .45cqw;gap:1.2cqw;font-size:2.3cqw;text-shadow:0 .32cqw #2d1120}
+header>*{flex:none}
+.counter{gap:.8cqw;white-space:nowrap}
+.counter+.counter{margin-left:.8cqw;padding-left:1.9cqw;border-left:.28cqw solid #391626;box-shadow:inset .2cqw 0 #914127}
 #nut,#cup{width:4.6cqw}
 #score,#best{width:7.7cqw;margin-left:.2cqw}
-header b{margin:0 1.4cqw;background:#2b1120;box-shadow:.25cqw 0 #a45536;height:3.5cqw;width:.32cqw}
 button{position:relative;background:none;color:inherit;border:0;padding:0;cursor:pointer;font:inherit;touch-action:manipulation}
 button:focus-visible{outline:.35cqw dashed white;outline-offset:.3cqw}
 button:disabled{cursor:default}
@@ -32,7 +33,14 @@ button:enabled:hover{filter:brightness(1.12)}
 button:enabled:active{transform:translateY(.35cqw)}
 .icon{width:5cqw;height:5cqw}
 .icon canvas{width:100%}
-#audio{margin-left:auto}
+.appearance{margin-left:auto;display:flex;gap:1cqw;margin-right:.6cqw}
+.appearance button{
+  height:5cqw;width:15.8cqw;padding-bottom:.15cqw;
+  font-size:2.08cqw;white-space:nowrap;text-shadow:0 .25cqw #451822;
+  border:.29cqw solid #301224;background:#9d4826;border-radius:.55cqw;
+  box-shadow:inset 0 .25cqw #f69348,inset 0 -.35cqw #622022
+}
+.appearance canvas{height:3.45cqw;margin-right:.65cqw}
 #field{position:relative;aspect-ratio:24/14;overflow:hidden;touch-action:none}
 #panel{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3cqw;background:#210e22b0;text-align:center}
 #panel[hidden],nav{display:none}
@@ -54,12 +62,17 @@ footer div:nth-child(2) kbd{padding:0 1cqw;font-size:1.8cqw}
 .tall main{width:min(96vw,56dvh)}
 .tall #field{aspect-ratio:1}
 .tall h1{width:86%;margin-bottom:5cqw}
-.tall header{height:11cqw;font-size:3.4cqw;gap:1.6cqw;padding-inline:2cqw}
-.tall .counter{gap:1cqw}
-.tall header b{margin:0 .5cqw}
-.tall #score,.tall #best{width:10cqw}
-.tall #cup,.tall #nut{width:6.5cqw}
-.tall .icon{width:8cqw;height:8cqw}
+.compact header{height:11cqw;gap:1.15cqw;padding-inline:1.15cqw}
+.compact .counter{gap:.55cqw}
+.compact .counter+.counter{margin-left:0;padding-left:1.1cqw}
+.compact .counter span{position:absolute;clip-path:inset(50%)}
+.compact #score,.compact #best{width:9.5cqw}
+.compact #cup,.compact #nut{width:6.5cqw}
+.compact .icon{width:8.9cqw;height:8.9cqw}
+.compact .appearance{margin-right:0;gap:1.15cqw}
+.compact .appearance button{width:16cqw;height:8.8cqw;font-size:3.35cqw;border-width:.5cqw;border-radius:.85cqw}
+.compact .appearance canvas{height:5cqw;margin-right:.45cqw}
+.compact .appearance span{display:none}
 .tall #play{width:40cqw;font-size:4.8cqw}
 .tall #message{font-size:7cqw}
 .tall #message small{font-size:4.3cqw}
@@ -69,10 +82,102 @@ nav button{width:100%;height:100%;font-size:5cqw;border-radius:1cqw;box-shadow:i
 nav button:first-child{grid-column:2}
 nav button:nth-child(2){grid-column:1}
 #restart{position:absolute;right:1cqw;bottom:0;width:16cqw;height:12cqw;font-size:4cqw}
+@media (orientation:landscape) and (max-height:540px){
+  main{width:min(96vw,132dvh)}
+  .tall main{width:84dvh}
+  h1,footer,.tall nav{display:none}
+  body #gallery{width:min(93vw,130dvh)}
+}
+
+#gallery{
+  width:min(90vw,106dvh,780px);padding:0;color:#ffecb9;background:none;
+  border:0;overflow:visible;container-type:inline-size
+}
+#gallery::backdrop{background:#190b21ab}
+.book{
+  border:.6cqw solid #341323;padding:2.5cqw 3.6cqw 3.6cqw;
+  background:linear-gradient(#7d3524 0 16%,#422032 16%);box-shadow:inset 0 0 0 .45cqw #ffc25b,inset 0 0 0 1.1cqw #bd5b29,0 1cqw #230c1c;
+  border-radius:1.3cqw
+}
+.book-head{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin-bottom:3cqw}
+.book h2{grid-column:2;font-size:4.3cqw;letter-spacing:.14em;line-height:1.6;margin:0;text-shadow:0 .42cqw #421427}
+.book h2::before,.book h2::after{content:'✦';color:#ffbc3a;font-size:3.1cqw;margin:0 2cqw;vertical-align:middle}
+#closeBook{justify-self:end;font-size:4.4cqw;line-height:1;width:5.6cqw;height:5.6cqw;background:#a94c29;color:#fff3c7;box-shadow:inset 0 .4cqw #ed8b44,0 .45cqw #321320}
+.collection{display:grid;grid-template-columns:repeat(3,1fr);gap:1.65cqw}
+.collection button{
+  flex-direction:column;gap:.8cqw;padding:1.4cqw 0 1.8cqw;
+  background:linear-gradient(160deg,var(--tone),#281627);
+  border:.46cqw solid #291123;box-shadow:inset 0 0 0 .3cqw #ffdcac39,0 .35cqw #2c1523;
+  border-radius:.9cqw;font-size:2.55cqw;text-shadow:0 .3cqw #261423
+}
+.collection button[aria-pressed=true]{border-color:#ffcf53;box-shadow:inset 0 0 0 .38cqw #be642a,0 .35cqw #261223;color:#ffdf78}
+.collection button.active::before{content:'使用中';position:absolute;top:.8cqw;left:.8cqw;font-size:1.65cqw;padding:.15cqw .7cqw .25cqw;background:#b1eb59;text-shadow:none;color:#243426}
+.collection canvas{width:92%}
+.skin-info{display:flex;align-items:center;justify-content:space-between;padding:2.7cqw 1cqw 0;gap:1cqw}
+#skinName{font-size:3cqw;color:#ffcf6a}
+#skinStory{font-size:2.1cqw;font-weight:500;margin-top:.45cqw}
+#wear{padding:1.55cqw 3cqw 2cqw;font-size:2.8cqw;white-space:nowrap;color:#562413;background:#ffc633;box-shadow:inset 0 .45cqw #fff18c,inset 0 -.65cqw #e57b26,0 .55cqw #25101d;border-radius:.6cqw}
+@media(max-aspect-ratio:4/5){
+  #gallery{width:min(92vw,70dvh)}
+  .book{padding:3cqw 4cqw 4.5cqw;background:linear-gradient(#7d3524 0 11%,#422032 11%)}
+  .book-head{margin-bottom:4cqw}
+  .book h2{font-size:6.4cqw}
+  #closeBook{width:10cqw;height:10cqw;font-size:7cqw}
+  .collection{grid-template-columns:repeat(2,1fr);gap:2cqw}
+  .collection button{font-size:4cqw}
+  .collection button.active::before{font-size:2.8cqw}
+  #skinName{font-size:4.4cqw}
+  #skinStory{font-size:3.4cqw}
+  #wear{font-size:4.1cqw;padding:2.6cqw 3cqw}
+}
+
+body:has(#themes[open]) main{visibility:hidden}
+#themes{
+  --unit:clamp(13px,min(2.2vw,2.5dvh),28px);
+  margin:0;padding:0;border:none;width:100vw;height:100dvh;max-width:none;max-height:none;
+  background:linear-gradient(#140e254d,transparent 23%,transparent 75%,#140e255e);
+  color:#ffebbb;font-size:var(--unit);touch-action:none
+}
+#themes::backdrop{background:transparent}
+.theme-header,.theme-footer{
+  position:absolute;left:50%;transform:translateX(-50%);
+  display:flex;align-items:center;justify-content:space-between
+}
+.theme-header{
+  top:5%;width:90%;text-shadow:0 .13em #381229,0 0 .2em #381229
+}
+.theme-header h2{position:absolute;left:50%;transform:translateX(-50%);font-size:1.75em;letter-spacing:.12em;margin:0;white-space:nowrap;color:#ffefb0;text-shadow:0 .11em #522333,0 0 .18em #32111f}
+#themeCount{font:900 1.12em monospace;letter-spacing:.1em}
+#backToBoard,.turn-page,.theme-footer{
+  background:#5b2626;border:.17em solid #2b1123;border-radius:.4em;
+  box-shadow:inset 0 0 0 .12em #ffbb5c,inset 0 0 0 .3em #ae4826,0 .24em #260e20
+}
+#backToBoard{padding:.68em 1.1em}
+.turn-page{position:absolute;top:46%;width:2.8em;height:3em;font-size:1.2em;color:#ffdb72}
+#previousTheme{left:4%}
+#nextTheme{right:4%}
+.theme-footer{bottom:6%;width:min(91vw,26em);padding:1em 1.55em .78em;gap:1em}
+.theme-footer h3{margin:0;font-size:1.45em;letter-spacing:.12em;line-height:1.3}
+#themePages{display:flex;justify-content:center}
+#themePages button{width:1.7em;height:1.55em}
+#themePages button::after{content:"";width:.56em;height:.56em;transform:rotate(45deg);background:#a46347;box-shadow:.09em .09em #311529}
+#themePages [aria-current=true]::after{background:#ffdc60}
+#applyTheme{padding:.75em 1em .9em;font-size:1.12em;background:#ffca33;color:#502116;box-shadow:inset 0 .18em #fff398,inset 0 -.24em #e67c22,0 .22em #291223;border-radius:.18em}
+#themes button:focus-visible{outline:2px dashed white;outline-offset:3px}
+@media(max-width:540px){
+  #themes{--unit:clamp(12px,4vw,17px)}
+  .theme-header h2{font-size:1.4em}
+  .theme-header{width:94%}
+  #themeCount{font-size:1em}
+  #backToBoard{padding:.7em}
+  .turn-page{width:2.35em;height:2.7em}
+}
 </style>
-  
-  
-  
+
+
+
+
+
 </head>
 <body>
   <canvas id="landscape" aria-hidden="true"></canvas>
@@ -82,9 +187,12 @@ nav button:nth-child(2){grid-column:1}
     <section id="machine" aria-label="游戏区">
       <canvas id="wood" aria-hidden="true"></canvas>
       <header>
-        <div class="counter"><canvas id="nut" width="18" height="18"></canvas>得分<canvas id="score" width="25" height="9" aria-label="0"></canvas></div>
-        <b></b>
-        <div class="counter"><canvas id="cup" width="18" height="18"></canvas>最高<canvas id="best" width="25" height="9" aria-label="0"></canvas></div>
+        <div class="counter" title="得分"><canvas id="nut" width="18" height="18" aria-hidden="true"></canvas><span>得分</span><canvas id="score" width="25" height="9" aria-label="0"></canvas></div>
+        <div class="counter" title="最高分"><canvas id="cup" width="18" height="18" aria-hidden="true"></canvas><span>最高</span><canvas id="best" width="25" height="9" aria-label="0"></canvas></div>
+        <div class="appearance" role="group" aria-label="外观设置">
+          <button id="skinButton" aria-haspopup="dialog" aria-controls="gallery" aria-label="皮肤图鉴" title="皮肤图鉴"><canvas width="36" height="30"></canvas>皮肤<span>图鉴</span></button>
+          <button id="themeButton" aria-haspopup="dialog" aria-controls="themes" aria-label="背景主题" title="背景主题"><canvas width="18" height="16"></canvas><span>背景</span>主题</button>
+        </div>
         <button id="audio" class="icon" title="关闭音效" aria-label="关闭音效"><canvas width="16" height="16"></canvas></button>
         <button id="pause" class="icon" title="暂停" aria-label="暂停" disabled><canvas width="16" height="16"></canvas></button>
       </header>
@@ -109,9 +217,36 @@ nav button:nth-child(2){grid-column:1}
       <button id="restart">重玩</button>
     </nav>
   </main>
+  <dialog id="gallery" aria-labelledby="skinHeading">
+    <div class="book">
+      <div class="book-head"><h2 id="skinHeading">皮肤图鉴</h2><button id="closeBook" aria-label="关闭图鉴">×</button></div>
+      <div class="collection" aria-label="选择皮肤"></div>
+      <div class="skin-info">
+        <div aria-live="polite"><strong id="skinName"></strong><div id="skinStory"></div></div>
+        <button id="wear"></button>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="themes" aria-labelledby="themeHeading">
+    <div class="theme-header">
+      <button id="backToBoard" aria-label="返回游戏，放弃预览">‹ 返回</button>
+      <h2 id="themeHeading">背景主题</h2>
+      <span id="themeCount"></span>
+    </div>
+    <button id="previousTheme" class="turn-page" aria-label="上一张主题">◀</button>
+    <button id="nextTheme" class="turn-page" aria-label="下一张主题">▶</button>
+    <div class="theme-footer">
+      <div>
+        <h3 id="sceneName" aria-live="polite"></h3>
+        <div id="themePages" aria-label="主题分页"></div>
+      </div>
+      <button id="applyTheme"></button>
+    </div>
+  </dialog>
 <script>
 // Paint the landscape once per viewport change, on a low resolution pixel grid.
-(() => {
+const landscape = (() => {
+  let current='autumn',painted=false
   const scene = document.getElementById('landscape'), wind = document.getElementById('wind')
   const g = scene.getContext('2d'), air = wind.getContext('2d')
   let w,h,seed,leaves
@@ -238,13 +373,229 @@ nav button:nth-child(2){grid-column:1}
     tree(edge,side)
     for(let i=0;i<13;i++)crown(rand(edge*.85),236+rand(18),14+rand(18),i<6?rust:dark)
   }
+  // Keep the main scenery visible on both sides of the board and on narrow screens.
+  function mirror(draw){
+    for(let side=0;side<2;side++){
+      g.save()
+      if(side){g.translate(w,0);g.scale(-1,1)}
+      draw(side)
+      g.restore()
+    }
+  }
+  function water(y,colors,shine,shadow){
+    gradient(y,h,colors)
+    for(let i=0;i<w*1.4;i++){
+      box(rand(w),y+rand(h-y),1+rand(17),1,rand()<.5?shine:shadow)
+    }
+  }
+  function spring(edge){
+    const bark='#572c49',pink=['#a03d69','#e76689','#ff97af','#ffcccf']
+    const rosy=['#802e65','#b64072','#ec6288','#ffa4b5']
+    gradient(0,198,['#73c8ed','#ffdaee','#ffedca','#ffa6aa'])
+    for(let i=0;i<10;i++)cloud(rand(w),30+rand(91),rand(32)+16,'#fff3e2','#fff9ed')
+    oval(w*.68,91,24,24,'#fffcd8')
+    hills(143,15,'#b08ab6','#dda3c3',1)
+    hills(163,11,'#816ba2','#a37fae',4)
+    // Distant roofs among the flowering hills.
+    for(let i=0;i<w;i+=14){
+      const y=166+rand(17)
+      box(i,y,13,20,'#e8928d')
+      for(let j=0;j<5;j++)box(i-j+1,y-5+j,10+2*j,2,'#694272')
+      box(i+4,y+3,4,7,'#813956')
+    }
+    for(let i=0;i<w;i+=7)crown(i,192,6+rand(7),rand()<.5?pink:rosy)
+    water(196,['#ffccd5','#8ad9e2','#3c8eb8','#442469'],'#fff7d871','#bf679644')
+    const span=Math.round(w*.31)
+    for(let x=-span;x<=span;x++){
+      const height=Math.round(Math.pow(x/span,2)*22)
+      const y=181+height
+      box(w/2+x,y,1,5,'#903457')
+      box(w/2+x,y,1,2,'#ffb196')
+      box(w/2+x,y-8,1,2,'#d44955')
+      if(x%10===0)box(w/2+x,y-10,2,11,'#b7314d')
+      if(Math.abs(x)>span*.68)box(w/2+x,y+4,1,221-y,'#592749')
+      if(rand()<.5)box(w/2+x,235-height+rand(5),5,1,'#c8495977')
+    }
+    mirror(side=>{
+      // Banks at the ends of the footbridge.
+      const bankWidth=w/2-span+8
+      oval(0,218,Math.round(bankWidth+4),7,'#704166')
+      oval(0,213,Math.round(bankWidth+1),8,'#4c815f')
+      oval(0,210,Math.round(bankWidth),5,'#9dca65')
+      for(let i=0;i<bankWidth/4;i++)crown(rand(bankWidth-6),201+rand(9),6+rand(6),i%2?pink:rosy)
+      const reach=Math.min(edge*.85,w*.32,130)
+      branch(-6,279,19,168,16,bark)
+      branch(18,179,6,87,13,bark)
+      branch(9,110,reach,51,8,bark)
+      branch(19,175,reach*.75,144,6,bark)
+      branch(reach*.72,145,reach*.83,123,3,bark)
+      branch(12,174,4,243,2,'#ac5363')
+      for(let i=0;i<18;i++)crown(rand(reach),125+rand(25),8+rand(9),i<6?rosy:pink)
+      for(let i=0;i<46;i++){
+        const x=rand(reach*1.6)
+        crown(x,rand(85)-x*.35,12+rand(17),i%3===0?rosy:pink)
+      }
+      for(let i=0;i<14;i++)crown(rand(reach*.88),250+rand(16),12+rand(9),['#193552','#276365','#54a077','#b6db76'])
+      for(let i=0;i<9;i++)crown(rand(reach*.65),263+rand(22),10+rand(12),rosy)
+    })
+    for(let x=0;x<w;x++){
+      let y=286-24*Math.cos(x/w*6.28)+Math.sin(x*.09)*4
+      box(x,y,1,70,'#342646')
+      box(x,y-rand(5),1,rand(13),'#396062')
+      box(x,y-rand(5),1,rand(6),'#8fc351')
+      if(rand()<.15){
+        box(x,y-9,1,8,'#74bd6a')
+        oval(x,y-9,3,2,'#ff9aca')
+        box(x-1,y-10,2,2,'#fff3a1')
+      }
+    }
+  }
+  function summer(edge){
+    gradient(0,183,['#1c79d2','#44c8fa','#aff8ed','#fffdc2'])
+    const sunX=Math.max(35,edge*.7)
+    for(const [r,col] of [[38,'#fff8ad33'],[29,'#fff8ad55'],[22,'#fffbb4'],[19,'#fffede']])oval(sunX,82,r,r,col)
+    for(let i=0;i<w/36;i++){
+      const x=rand(w),y=35+rand(97)
+      cloud(x,y,rand(42)+24,'#d8f6fe','#b3eefa')
+      cloud(x-3,y-5,rand(30)+16,'#fffef0','#fffdf4')
+    }
+    for(let i=0;i<w/50;i++){
+      const x=rand(w),y=42+rand(80)
+      for(let j=-6;j<=6;j++)box(x+j,y-3*Math.sin(Math.abs(j)/3),1,1,'#325179')
+    }
+    hills(174,8,'#458eb7','#73c9d8',2)
+    water(181,['#158ccd','#1fbbe0','#40e4df','#b1f3d0','#f4db92'],'#cffdf77c','#146fb43d')
+    const island=Math.min(Math.max(49,edge*.85),w*.32)
+    g.save();g.translate(Math.round(w-island),0)
+    oval(0,187,44,12,'#215473')
+    oval(-4,182,37,8,'#328970')
+    oval(-2,178,32,5,'#71bb52')
+    // Striped lighthouse with a brass lantern.
+    for(let j=0;j<56;j++){
+      const a=6+Math.floor(j/13)
+      box(-a,123+j,a*2,1,j%24<12?'#fff9d9':'#ed5140')
+      box(a-4,123+j,4,1,'#66355655')
+    }
+    for(let j=0;j<3;j++)box(-2,130+j*17,4,7,'#193350')
+    box(-11,120,22,4,'#182849');box(-7,109,14,11,'#384368')
+    box(-5,110,10,9,'#ffdf5b');box(-3,111,4,6,'#fff7bd')
+    for(let i=0;i<8;i++)box(-i-2,101+i,i*2+4,2,'#c5353c')
+    box(0,95,1,7,'#333754')
+    g.restore()
+    for(let x of [w*.32,w*.51,w*.59]){
+      let y=200+rand(28)
+      box(x,y-22,1,23,'#4c3150')
+      for(let j=0;j<18;j++)box(x+1,y-21+j,1+j*.55,1,'#fffbe6')
+      for(let j=0;j<12;j++)box(x-j*.6-1,y-15+j,1+j*.6,1,'#fb7952')
+      box(x-10,y,24,3,'#563656')
+      box(x-7,y+3,18,2,'#8c4035')
+    }
+    for(let x=0;x<w;x++){
+      const y=260+Math.sin(x*.055)*4+9*Math.sin(x*.025)
+      box(x,y-6,1,40,'#fffbda')
+      box(x,y,1,94,'#f7d184')
+      box(x,y+rand(10),1,3,'#fac07b')
+      if(rand()<.4)box(x,y+rand(36),rand(3),1,'#d9894c')
+    }
+    mirror(side=>{
+      const x0=Math.min(w*.12,edge*.29,52),y0=side?63:125
+      for(let j=0;j<274-y0;j++){
+        const x=x0-j*.31+Math.sin(j/40)*9
+        box(x-6,y0+j,12+j*.035,1,'#502b43')
+        box(x,y0+j,5,j%10===0?2:1,j%10<7?'#bb6841':'#813941')
+      }
+      for(let i=0;i<10;i++){
+        const slope=i*.31-1.8,len=Math.min(1,w/350)*(39+rand(34))
+        for(let j=0;j<len;j++){
+          const x=x0+j*Math.cos(slope),y=y0+j*Math.sin(slope)+j*j*.009
+          const size=Math.sin(Math.PI*j/len)*(j%6<2?6:11)
+          box(x,y-size*.46,2,size+2,i%2?'#115965':'#147769')
+          box(x,y-size*.46,2,2,i%2?'#249c67':'#70ca58')
+        }
+      }
+      for(let i=0;i<11;i++)crown(rand(Math.min(96,w/4)),303+rand(18),17+rand(18),['#102448','#103f58','#167264','#44b459'])
+    })
+  }
+  function winter(edge){
+    gradient(0,197,['#100f3d','#20276d','#495aa6','#ff90b6'])
+    for(let x=0;x<w;x++){
+      const y=67+Math.sin(x*.035)*18+13*Math.sin(x*.017)
+      const a=24+Math.sin(x*.039)*18+rand(10)
+      for(let j=0;j<a;j++){
+        g.globalAlpha=.55*(1-j/a)
+        box(x,y-j,1,1,x<w*.55?'#45ffdd':'#99a1ff')
+      }
+    }
+    g.globalAlpha=1
+    for(let i=0;i<w*.5;i++){
+      const x=rand(w),y=rand(144)
+      box(x,y,1,1,'#edfaff')
+      if(i%18===0){box(x-2,y,5,1,'#acdeff');box(x,y-2,1,5,'#fffbd7')}
+    }
+    const moonX=Math.max(34,edge*.66)
+    for(let [r,c] of [[33,'#a1edff18'],[25,'#adfaff30'],[18,'#fffddd']])oval(moonX,93,r,r,c)
+    for(let j=0;j<2;j++){
+      for(let x=0;x<w;x++){
+        const z=(x+45*j)%96,d=Math.abs(z-48)
+        const y=107+j*30+d*1.12+Math.sin(x*.27)*2+rand(3)
+        box(x,y,1,207-y,z>48?'#353470':'#686aaf')
+        if(d<15+Math.sin(x*.6)*5)box(x,y,1,Math.max(1,20-d+rand(7)),z>48?'#968fd4':'#ffdcf1')
+      }
+    }
+    for(let x=0;x<w;x+=3)pine(x,202,13+rand(35),'#29265d')
+    water(201,['#be91eb','#6e83d3','#483a94','#25255e'],'#e8dbf873','#3b2c7e6b')
+    for(let x=0;x<w;x++){
+      const y=259+Math.sin(x*.029)*10+Math.sin(x*.009)*5
+      box(x,y,1,90,'#e3e9ff')
+      box(x,y+7,1,90,'#888ee2')
+      box(x,284+Math.sin(x*.038)*12,1,70,'#393476')
+    }
+    function spruce(x,y,size){
+      box(x-3,y-size,6,size,'#261e46')
+      for(let j=0;j<6;j++){
+        const t=y-size+j*size*.12,a=size*(.09+j*.026)
+        for(let i=-a;i<=a;i++){
+          const top=t+Math.abs(i)*1.35+rand(2)
+          box(x+i,top,1,a*.63,'#12183c')
+          box(x+i,top,1,a*.32,'#5651aa')
+          box(x+i,top,1,a*.15+rand(2),'#c6e2ff')
+        }
+      }
+    }
+    mirror(side=>{
+      for(let i=0;i<5;i++)spruce(rand(Math.min(edge,w*.18)),254+rand(10),48+rand(36))
+      spruce(7,288,side?206:140)
+    })
+    const cx=Math.round(w*.5)
+    oval(cx,263,62,9,'#dddafa')
+    box(cx-32,222,64,40,'#482344')
+    for(let i=0;i<5;i++)box(cx-32,230+i*7,64,2,'#703555')
+    box(cx+13,192,9,20,'#502451')
+    for(let j=0;j<26;j++){
+      box(cx-17-j,202+j,34+j*2,1,'#392353')
+      box(cx-15-j,198+j,30+j*2,2,j<20?'#e1e9ff':'#9793e1')
+    }
+    box(cx-6,238,12,24,'#241a39')
+    for(let d of [-21,21]){
+      box(cx+d-8,234,16,17,'#ff954a')
+      for(let x of [-6,1])for(let y of [236,243])box(cx+d+x,y,5,6,'#fff193')
+    }
+    oval(cx,263,44,3,'#ffccdc')
+    for(let x=0;x<w;x+=23)if(x<50||x>w-60)spruce(x,326,40+rand(42))
+  }
   function paint(){
+    painted=true
     seed=83152
     h=320
     w=Math.round(innerWidth/innerHeight*h)
     scene.width=wind.width=w
     scene.height=wind.height=h
     const edge=Math.max(w*.15,(w-300)/2),sunX=Math.round(edge*.68)
+    const paintScene={autumn,summer,winter,spring}[current]
+    paintScene(edge,sunX)
+    leaves=Array.from({length:Math.ceil(w/(current==='winter'?6:18))},()=>[rand(w),rand(h),rand(6),rand(9)+8])
+  }
+  function autumn(edge,sunX){
     gradient(0,196,['#bd5366','#f88257','#ffb951','#ffdf75','#ff9947'])
     for(let i=0;i<50;i++)box(rand(w),rand(130),rand(36),1,'#ffd98644')
     for(let i=0;i<12;i++)cloud(rand(w),rand(60)+12,rand(45)+26,'#ff995c','#ffc06c')
@@ -293,12 +644,34 @@ nav button:nth-child(2){grid-column:1}
       }
       g.restore()
     }
-    leaves=Array.from({length:Math.ceil(w/25)},()=>[rand(w),rand(h),rand(6),rand(9)+8])
   }
   function drift(t) {
+    if(!leaves)return
     air.clearRect(0,0,w,h)
     for(const [x,y,a,v] of leaves) {
       const dx=Math.round((x+Math.sin(t*.001+a)*9+t*.006)%w),dy=Math.round((y+t*.001*v)%h)
+      if(current==='summer'){
+        air.fillStyle='#fffde2cc'
+        if(Math.sin(t*.004+a*9)>.6){
+          const waveY=201+Math.floor(y%43)
+          air.fillRect(dx-2,waveY,5,1)
+          air.fillRect(dx,waveY-2,1,5)
+        }
+        continue
+      }
+      if(current==='winter'){
+        air.fillStyle='#fffafa'
+        const size=a>4?2:1
+        air.fillRect(dx,dy,size,size)
+        continue
+      }
+      if(current==='spring'){
+        air.fillStyle='#ffd7ea'
+        air.fillRect(dx,dy,3,2)
+        air.fillStyle='#ff90ba'
+        air.fillRect(dx+2,dy-1,2,2)
+        continue
+      }
       air.fillStyle=a>3?'#ffb321':'#f05216'
       air.fillRect(dx,dy,3,2)
       air.fillRect(dx+2,dy-1,2,2)
@@ -306,9 +679,13 @@ nav button:nth-child(2){grid-column:1}
       air.fillRect(dx+Math.round(Math.sin(t*.004+a)),dy+1,2,1)
     }
   }
-  paint()
   addEventListener('resize',paint)
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>drift(performance.now()),65)
+  return {show(id){
+    if(painted&&id===current)return
+    current=id
+    paint()
+  }}
 })()
 
 </script>
@@ -459,9 +836,9 @@ function buttonArt(replay) {
     for(let i=0;i<8;i++)rect(g,'#542112',12+i,7+Math.floor(i*.7),1,11-Math.floor(i*.7)*2)
   }
 }
-function frame(tall) {
+function frame(tall,compact) {
   const canvas=byId('wood'),g=canvas.getContext('2d')
-  const top=tall?41:30,h=top+(tall?308:180)+8
+  const top=compact?41:30,h=top+(tall?308:180)+8
   canvas.width=320;canvas.height=h
   bevel(g,'#240f1d',0,0,320,h,4)
   bevel(g,'#74301f',2,2,316,h-4,2)
@@ -490,6 +867,268 @@ function frame(tall) {
     rect(g,'#fff09a',x+1,y+1,3,1)
     rect(g,'#9d4123',x+2,y+3,2,1)
   }
+}
+
+</script>
+<script>
+// Preview cards and the live board share the same pixel renderer.
+const skins=[
+  {id:'lime',name:'青柠团子',story:'秋林里的第一位栗子猎手',tone:'#506239',
+    base:'#b1e535',edge:'#78bd21',shadow:'#45842c',light:'#e9ff79',belly:'#fff38b',spot:'#83c52b'},
+  {id:'sakura',name:'樱花奶糖',story:'每走一步，留下一颗小爱心',tone:'#98455f',
+    base:'#ff93b1',edge:'#df5081',shadow:'#a13858',light:'#ffdee8',belly:'#fff2cc',spot:'#fff3f4',
+    dx:-13,colors:{r:'#be325e',p:'#ff6981',w:'#fff4f4',y:'#ffd644',g:'#83d64b'},
+    hat:['....rrr.....','..rrpwwr..gg','rrwppppr.gg.','rwppyyprrr..','rppyyyyppwr.','.rppyypppr..','..rpprppr...','..rrr.rr....']},
+  {id:'mint',name:'薄荷猫猫',story:'悄悄竖起耳朵，听栗子落地',tone:'#22626d',
+    base:'#5fe9da',edge:'#2fbbb9',shadow:'#227099',light:'#c1fff2',belly:'#fffae3',spot:'#259eac',
+    dx:-11,colors:{k:'#212038',b:'#53d9ca',p:'#ff8fa9'},
+    hat:['.kk...............kk.','.kbk.............kbk.','.kbbk...........kbbk.','.kbpbk.........kbpbk.','.kbppbk.......kbppbk.','.kbpppbk.....kbpppbk.','.kbbbbbbk...kbbbbbbk.']},
+  {id:'honey',name:'蜂蜜松饼',story:'戴着小触角，循着甜味出发',tone:'#8f5225',
+    base:'#ffcc36',edge:'#ef8920',shadow:'#9a441b',light:'#fff29a',belly:'#fff3a7',spot:'#703126',
+    dx:-10,colors:{k:'#421d29',y:'#ffd638'},
+    hat:['.kkk............kkk.','kyyyk..........kyyyk','kyyyk..........kyyyk','.kkk............kkk.','...kk..........kk...','....kk........kk....','.....kk......kk.....','......kk....kk......']},
+  {id:'star',name:'星夜魔法师',story:'把夜空里的星星缝在斗篷上',tone:'#513f86',
+    base:'#b298ff',edge:'#8563e6',shadow:'#563696',light:'#efd9ff',belly:'#f7e5ff',spot:'#7549c9',
+    dx:-14,colors:{k:'#281837',p:'#6236bf',b:'#9a70ff',y:'#ffd839',w:'#fffbb2'},
+    hat:['...kkkkkk..........','..kbbbpppk.........','..kkkbbpppk........','....kbbppppk.......','....kbppwyppk......','...kbbpywyypk......','...kbpppwypppk.....','..kyyyyyyyyyyk.....','kkbbbbbbbbbbbbbkkk.','kppppppppppppppppk.','.kkkkkkkkkkkkkkkk..']},
+  {id:'panda',name:'芝麻熊猫',story:'顶着两颗芝麻丸子去野餐',tone:'#526178',
+    base:'#f3ede0',edge:'#bbc0ce',shadow:'#657095',light:'#ffffff',belly:'#fff6dd',spot:'#36334c',
+    dx:-13,colors:{k:'#1a1524',b:'#40374e',w:'#766888'},
+    hat:['..kkkkk.............kkkkk..','.kwwbbbk...........kwwbbbk.','kwbbbbbbk.........kwbbbbbbk','kbbbbbbbk.........kbbbbbbbk','kbbbbbbbk.........kbbbbbbbk','.kbbbbbk...........kbbbbbk.','..kkk.................kkk..']}
+]
+let activeSkin=skins[0]
+try{
+  activeSkin=skins.find(s=>s.id===localStorage.getItem('chestnutSkin'))||skins[0]
+}catch{}
+
+function paintSnake(g,snake,direction,t,ateAt,skin){
+  drawBody(g,snake,skin)
+  face(g,snake[0][0]*step+10,snake[0][1]*step+10,t,direction,ateAt,skin)
+}
+function drawBody(g,snake,skin) {
+  // Join each colour band across all bends before painting the next one.
+  const layers=[['#251120',10,0,2],['#1c2519',10,0,0],[skin.shadow,9,0,0],
+    [skin.belly,8,0,0],[skin.edge,8,0,-1],[skin.base,7,-1,-2]]
+  for(const [color,r,ox,oy] of layers){
+    for(let i=snake.length-1;i>0;i--){
+      const [a,b]=snake[i],x=a*step+10+ox,y=b*step+10+oy
+      const dx=snake[i-1][0]-a,dy=snake[i-1][1]-b
+      const tail=i===snake.length-1
+      for(let j=0;j<step;j+=4){
+        const radius=tail?r-Math.max(0,5-j/3|0):r
+        bevel(g,color,x+dx*j-radius,y+dy*j-radius,radius*2,radius*2,Math.floor(radius*.36))
+      }
+    }
+  }
+  for(let i=1;i<snake.length-1;i++){
+    const [a,b]=snake[i],x=a*step+10,y=b*step+10
+    const top=snake[i+1][1]>=b&&snake[i-1][1]>=b
+    if(top)rect(g,skin.light,x-6,y-8,9,2)
+    else rect(g,skin.light,x-7,y-5,2,9)
+    if(skin.id==='honey'){
+      if(snake[i+1][0]!==a)rect(g,skin.spot,x-3,y-9,6,16)
+      else rect(g,skin.spot,x-8,y-3,16,6)
+    }else if(skin.id==='star'){
+      sparkle(g,x,y-1)
+    }else if(skin.id==='sakura'){
+      sprite(g,['.ww.ww.','wwwwwww','wwwwwww','.wwwww.','..www..','...w...'],{w:skin.light},x-4,y-4)
+    }else{
+      bevel(g,skin.spot,x-3,y-3,6,5,1)
+      rect(g,skin.spot,x+3,y+2,3,2)
+    }
+  }
+}
+function face(g,x,y,t,direction,ateAt,skin){
+  g.save();g.translate(x,y)
+  if(direction===2)g.scale(-1,1)
+  if(direction===1||direction===3)g.rotate(direction===1?Math.PI/2:-Math.PI/2)
+  const flick=t%2200<1550?6:3
+  rect(g,'#f24552',10,3,flick+1,2)
+  rect(g,'#ff6570',11+flick,2,2,1)
+  rect(g,'#ff6570',11+flick,5,2,1)
+  bevel(g,'#201022',-11,-11,24,24,5)
+  bevel(g,'#1a2318',-10,-12,22,24,4)
+  bevel(g,skin.shadow,-10,-10,22,21,4)
+  bevel(g,skin.base,-10,-10,22,18,4)
+  rect(g,skin.base,-7,-9,15,3)
+  rect(g,skin.light,-6,-10,12,2)
+  rect(g,skin.light,-8,-8,4,2)
+  bevel(g,skin.belly,-7,4,18,6,2)
+  rect(g,skin.edge,-4,9,12,1)
+  if(skin.hat)sprite(g,skin.hat,skin.colors,skin.dx,-9-skin.hat.length)
+  for(let ex of [-5,5]){
+    if(skin.id==='panda')bevel(g,skin.spot,ex-2,-7,8,10,2)
+    if(t%3700>3540){
+      rect(g,'#25201b',ex,-2,5,2)
+    }else{
+      bevel(g,'#fffdda',ex-1,-6,6,8)
+      bevel(g,'#271523',ex,-5,5,7)
+      rect(g,'white',ex+1,-5,2,2)
+    }
+    rect(g,'#ff9362',ex-2,2,4,2)
+  }
+  if(t-ateAt<240)bevel(g,'#602033',1,4,5,4)
+  else{
+    rect(g,'#4c3117',1,4,1,1)
+    rect(g,'#4c3117',2,5,4,1)
+    rect(g,'#4c3117',6,4,1,1)
+  }
+  g.restore()
+}
+
+function setupGallery(){
+  const dialog=byId('gallery'),trigger=byId('skinButton'),wear=byId('wear')
+  const icon=trigger.querySelector('canvas').getContext('2d')
+  let choice=activeSkin
+  function drawIcon(){
+    icon.clearRect(0,0,36,30)
+    face(icon,15,17,0,0,-1000,activeSkin)
+  }
+  function select(skin){
+    choice=skin
+    cards.forEach((button,i)=>{
+      button.setAttribute('aria-pressed',String(skins[i]===choice))
+      button.classList.toggle('active',skins[i]===activeSkin)
+      button.ariaLabel=skins[i].name+(skins[i]===activeSkin?'，使用中':'')
+    })
+    byId('skinName').textContent=choice.name
+    byId('skinStory').textContent=choice.story
+    wear.textContent=choice===activeSkin?'返回游戏':'换上皮肤'
+  }
+  const cards=skins.map((skin,i)=>{
+    const card=document.createElement('button'),preview=document.createElement('canvas')
+    preview.width=116;preview.height=52
+    const p=preview.getContext('2d')
+    bevel(p,'#1b0b214d',10,40,82,5,2)
+    p.save()
+    p.translate(3,20)
+    paintSnake(p,[[4,0],[3,0],[2,0],[1,0],[0,0]],0,0,-1000,skin)
+    p.restore()
+    card.style.setProperty('--tone',skin.tone)
+    card.append(preview,skin.name)
+    card.onclick=()=>select(skin)
+    card.onkeydown=e=>{
+      const columns=getComputedStyle(card.parentElement).gridTemplateColumns.split(' ').length
+      const offset={ArrowRight:1,ArrowLeft:-1,ArrowUp:-columns,ArrowDown:columns}[e.key]
+      if(!offset)return
+      e.preventDefault()
+      const next=(i+offset+skins.length)%skins.length
+      cards[next].focus()
+      select(skins[next])
+    }
+    dialog.querySelector('.collection').append(card)
+    return card
+  })
+  trigger.onclick=()=>{
+    if(state==='playing')change('paused')
+    select(activeSkin)
+    dialog.showModal()
+    cards[skins.indexOf(activeSkin)].focus({focusVisible:false})
+  }
+  byId('closeBook').onclick=()=>dialog.close()
+  wear.onclick=()=>{
+    activeSkin=choice
+    try{localStorage.setItem('chestnutSkin',activeSkin.id)}catch{}
+    drawIcon()
+    draw(performance.now())
+    dialog.close()
+  }
+  drawIcon()
+}
+
+</script>
+<script>
+const themes=[
+  {id:'autumn',name:'枫林晚照',tiles:['#412331','#472736','#562f39'],sky:'#ff9562',hill:'#b03f26'},
+  {id:'spring',name:'樱花溪谷',tiles:['#47253f','#502c47','#603953'],sky:'#ffd2de',hill:'#e64f84'},
+  {id:'summer',name:'晴空海岸',tiles:['#123448','#163a51','#204960'],sky:'#79eaff',hill:'#1291b6'},
+  {id:'winter',name:'极光雪原',tiles:['#22203d','#292646','#35335a'],sky:'#324581',hill:'#706acf'}
+]
+let selectedTheme=themes[0]
+try{
+  selectedTheme=themes.find(item=>item.id===localStorage.getItem('chestnutTheme'))||themes[0]
+}catch{}
+
+function setupThemes(){
+  const dialog=byId('themes'),apply=byId('applyTheme'),trigger=byId('themeButton')
+  let index=themes.indexOf(selectedTheme),origin=null
+  const pages=themes.map((theme,i)=>{
+    const dot=document.createElement('button')
+    dot.ariaLabel=theme.name
+    dot.onclick=()=>preview(i)
+    byId('themePages').append(dot)
+    return dot
+  })
+  function icon(){
+    const ctx=trigger.querySelector('canvas').getContext('2d')
+    sprite(ctx,[
+      '.################.',
+      '#ssssssssssssssss#',
+      '#sssssssssssyyyss#',
+      '#ssssssssssyyyyys#',
+      '#sssssmmsssyyyyys#',
+      '#ssssmwwmsssyyyss#',
+      '#sssmwwwwmsssssss#',
+      '#ssmmwmwwmmssmmss#',
+      '#smmmmmwmmmmmwwms#',
+      '#mmmmmmmmmmmmmmwm#',
+      '#mmmmmmmmmmmmmmmm#',
+      '#bbbbbbbbbbbbbbbb#',
+      '#bbwwwwbbbbbbbbbb#',
+      '#bbbbbbbbbbwwwbbb#',
+      '.################.'
+    ],{'#':'#34182b',s:selectedTheme.sky,m:selectedTheme.hill,y:'#ffed77',w:'#fffbda',b:'#50c8db'})
+  }
+  function preview(n){
+    index=(n+themes.length)%themes.length
+    const theme=themes[index]
+    landscape.show(theme.id)
+    byId('sceneName').textContent=theme.name
+    byId('themeCount').textContent=[index+1,themes.length].map(n=>String(n).padStart(2,'0')).join(' / ')
+    pages.forEach((page,i)=>page.setAttribute('aria-current',String(i===index)))
+    apply.textContent=theme===selectedTheme?'返回游戏':'使用主题'
+  }
+  function close(){
+    landscape.show(selectedTheme.id)
+    dialog.close()
+  }
+  trigger.onclick=()=>{
+    if(state==='playing')change('paused')
+    preview(themes.indexOf(selectedTheme))
+    dialog.showModal()
+    apply.focus({focusVisible:false})
+  }
+  byId('backToBoard').onclick=close
+  dialog.oncancel=e=>{e.preventDefault();close()}
+  apply.onclick=()=>{
+    selectedTheme=themes[index]
+    try{localStorage.setItem('chestnutTheme',selectedTheme.id)}catch{}
+    icon()
+    makeBoard()
+    draw(performance.now())
+    close()
+  }
+  byId('previousTheme').onclick=()=>preview(index-1)
+  byId('nextTheme').onclick=()=>preview(index+1)
+  dialog.onkeydown=e=>{
+    if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return
+    e.preventDefault()
+    preview(index+(e.key==='ArrowRight'?1:-1))
+  }
+  dialog.onpointerdown=e=>{
+    if(e.target.closest('button'))return
+    dialog.setPointerCapture(e.pointerId)
+    origin=[e.clientX,e.clientY]
+  }
+  dialog.onpointerup=e=>{
+    if(!origin)return
+    const dx=e.clientX-origin[0],dy=e.clientY-origin[1]
+    if(Math.abs(dx)>Math.max(36,Math.abs(dy)))preview(index+Math.sign(-dx))
+    origin=null
+  }
+  dialog.onlostpointercapture=()=>origin=null
+  icon()
+  landscape.show(selectedTheme.id)
 }
 
 </script>
@@ -531,21 +1170,28 @@ function makeBoard(){
   board.width=canvas.width=cols*step
   board.height=canvas.height=rows*step
   const b=board.getContext('2d')
+  const [dark,light,fleck]=selectedTheme.tiles
   for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
-    rect(b,(x+y)%2?'#412331':'#472736',x*step,y*step,step,step)
+    rect(b,(x+y)%2?dark:light,x*step,y*step,step,step)
     if((x*73+y*19)%17===0){
-      rect(b,'#562f39',x*step+6,y*step+10,2,2)
-      rect(b,'#562f39',x*step+10,y*step+8,3,1)
+      rect(b,fleck,x*step+6,y*step+10,2,2)
+      rect(b,fleck,x*step+10,y*step+8,3,1)
     }
   }
   for(let i=0;i<5;i++)b.strokeStyle='#1a0c1f28',b.strokeRect(i+.5,i+.5,canvas.width-1-2*i,canvas.height-1-2*i)
+}
+function fitToolbar(){
+  // Preserve the current grid when the device rotates mid-game.
+  const compact=tall||Math.min(innerWidth,innerHeight)<=540
+  document.body.classList.toggle('compact',compact)
+  frame(tall,compact)
 }
 function setLayout(){
   tall=innerWidth/innerHeight<.8
   document.body.classList.toggle('tall',tall)
   cols=tall?16:24
   rows=tall?16:14
-  frame(tall)
+  fitToolbar()
   makeBoard()
 }
 function reset(){
@@ -626,65 +1272,6 @@ function move(t){
     notes([392,523,659,784,1046],.15);change('won')
   }else notes([784,1046,1318],.055)
 }
-function drawBody() {
-  // Join each colour band across all bends before painting the next one.
-  const layers=[['#251120',10,0,2],['#1c2519',10,0,0],['#45842c',9,0,0],
-    ['#ffe55a',8,0,0],['#78bd21',8,0,-1],['#b1e535',7,-1,-2]]
-  for(const [color,r,ox,oy] of layers){
-    for(let i=snake.length-1;i>0;i--){
-      const [a,b]=snake[i],x=a*step+10+ox,y=b*step+10+oy
-      const dx=snake[i-1][0]-a,dy=snake[i-1][1]-b
-      const tail=i===snake.length-1
-      for(let j=0;j<step;j+=4){
-        const radius=tail?r-Math.max(0,5-j/3|0):r
-        bevel(g,color,x+dx*j-radius,y+dy*j-radius,radius*2,radius*2,Math.floor(radius*.36))
-      }
-    }
-  }
-  for(let i=1;i<snake.length-1;i++){
-    const [a,b]=snake[i],x=a*step+10,y=b*step+10
-    const top=snake[i+1][1]>=b&&snake[i-1][1]>=b
-    if(top)rect(g,'#e9ff79',x-6,y-8,9,2)
-    else rect(g,'#e9ff79',x-7,y-5,2,9)
-    bevel(g,'#83c52b',x-3,y-3,6,5,1)
-    rect(g,'#83c52b',x+3,y+2,3,2)
-  }
-}
-function face(x,y,t){
-  g.save();g.translate(x,y)
-  if(direction===2)g.scale(-1,1)
-  if(direction===1||direction===3)g.rotate(direction===1?Math.PI/2:-Math.PI/2)
-  const flick=t%2200<1550?6:3
-  rect(g,'#f24552',10,3,flick+1,2)
-  rect(g,'#ff6570',11+flick,2,2,1)
-  rect(g,'#ff6570',11+flick,5,2,1)
-  bevel(g,'#201022',-11,-11,24,24,5)
-  bevel(g,'#1a2318',-10,-12,22,24,4)
-  bevel(g,'#5f9e18',-10,-10,22,21,4)
-  bevel(g,'#b1e535',-10,-10,22,18,4)
-  rect(g,'#d8f54f',-7,-9,15,3)
-  rect(g,'#f5fc89',-6,-10,12,2)
-  rect(g,'#f5fc89',-8,-8,4,2)
-  bevel(g,'#fff38b',-7,4,18,6,2)
-  rect(g,'#edc147',-4,9,12,1)
-  for(let ex of [-5,5]){
-    if(t%3700>3540){
-      rect(g,'#25201b',ex,-2,5,2)
-    }else{
-      bevel(g,'#fffdda',ex-1,-6,6,8)
-      bevel(g,'#271523',ex,-5,5,7)
-      rect(g,'white',ex+1,-5,2,2)
-    }
-    rect(g,'#ff9362',ex-2,2,4,2)
-  }
-  if(t-ateAt<240)bevel(g,'#602033',1,4,5,4)
-  else{
-    rect(g,'#4c3117',1,4,1,1)
-    rect(g,'#4c3117',2,5,4,1)
-    rect(g,'#4c3117',6,4,1,1)
-  }
-  g.restore()
-}
 function draw(t) {
   g.drawImage(board,0,0)
   if(food){
@@ -700,8 +1287,7 @@ function draw(t) {
     if(t%1500<1000)sparkle(g,x-13,y-6)
     rect(g,'#ffb033',x+10,y+7,2,2)
   }
-  drawBody()
-  face(snake[0][0]*step+10,snake[0][1]*step+10,t)
+  paintSnake(g,snake,direction,t,ateAt,activeSkin)
   const age=t-ateAt
   if(age<420&&flash){
     for(let i=0;i<8;i++){
@@ -733,6 +1319,7 @@ sound.onclick=()=>{
 }
 byId('restart').onclick=()=>{reset();start()}
 document.addEventListener('keydown',e=>{
+  if(document.querySelector('dialog[open]'))return
   if(e.altKey||e.ctrlKey||e.metaKey)return
   const k=e.key.length===1?e.key.toLowerCase():e.key
   if(k in keys){e.preventDefault();if(!e.repeat)turn(keys[k]);return}
@@ -762,7 +1349,12 @@ field.addEventListener('pointermove',e=>{
 field.onlostpointercapture=()=>origin=null
 window.addEventListener('blur',()=>{if(state==='playing')change('paused')})
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='playing')change('paused')})
-window.addEventListener('resize',()=>{if(state==='ready'&&tall!==(innerWidth/innerHeight<.8))reset()})
+window.addEventListener('resize',()=>{
+  if(state==='ready'&&tall!==(innerWidth/innerHeight<.8))reset()
+  else fitToolbar()
+})
+setupThemes()
+setupGallery()
 titleArt()
 chestnut(byId('nut').getContext('2d'))
 trophy(byId('cup').getContext('2d'))
@@ -773,4 +1365,3 @@ requestAnimationFrame(loop)
 </script>
 </body>
 </html>
-

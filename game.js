@@ -35,21 +35,28 @@ function makeBoard(){
   board.width=canvas.width=cols*step
   board.height=canvas.height=rows*step
   const b=board.getContext('2d')
+  const [dark,light,fleck]=selectedTheme.tiles
   for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
-    rect(b,(x+y)%2?'#412331':'#472736',x*step,y*step,step,step)
+    rect(b,(x+y)%2?dark:light,x*step,y*step,step,step)
     if((x*73+y*19)%17===0){
-      rect(b,'#562f39',x*step+6,y*step+10,2,2)
-      rect(b,'#562f39',x*step+10,y*step+8,3,1)
+      rect(b,fleck,x*step+6,y*step+10,2,2)
+      rect(b,fleck,x*step+10,y*step+8,3,1)
     }
   }
   for(let i=0;i<5;i++)b.strokeStyle='#1a0c1f28',b.strokeRect(i+.5,i+.5,canvas.width-1-2*i,canvas.height-1-2*i)
+}
+function fitToolbar(){
+  // Preserve the current grid when the device rotates mid-game.
+  const compact=tall||Math.min(innerWidth,innerHeight)<=540
+  document.body.classList.toggle('compact',compact)
+  frame(tall,compact)
 }
 function setLayout(){
   tall=innerWidth/innerHeight<.8
   document.body.classList.toggle('tall',tall)
   cols=tall?16:24
   rows=tall?16:14
-  frame(tall)
+  fitToolbar()
   makeBoard()
 }
 function reset(){
@@ -130,65 +137,6 @@ function move(t){
     notes([392,523,659,784,1046],.15);change('won')
   }else notes([784,1046,1318],.055)
 }
-function drawBody() {
-  // Join each colour band across all bends before painting the next one.
-  const layers=[['#251120',10,0,2],['#1c2519',10,0,0],['#45842c',9,0,0],
-    ['#ffe55a',8,0,0],['#78bd21',8,0,-1],['#b1e535',7,-1,-2]]
-  for(const [color,r,ox,oy] of layers){
-    for(let i=snake.length-1;i>0;i--){
-      const [a,b]=snake[i],x=a*step+10+ox,y=b*step+10+oy
-      const dx=snake[i-1][0]-a,dy=snake[i-1][1]-b
-      const tail=i===snake.length-1
-      for(let j=0;j<step;j+=4){
-        const radius=tail?r-Math.max(0,5-j/3|0):r
-        bevel(g,color,x+dx*j-radius,y+dy*j-radius,radius*2,radius*2,Math.floor(radius*.36))
-      }
-    }
-  }
-  for(let i=1;i<snake.length-1;i++){
-    const [a,b]=snake[i],x=a*step+10,y=b*step+10
-    const top=snake[i+1][1]>=b&&snake[i-1][1]>=b
-    if(top)rect(g,'#e9ff79',x-6,y-8,9,2)
-    else rect(g,'#e9ff79',x-7,y-5,2,9)
-    bevel(g,'#83c52b',x-3,y-3,6,5,1)
-    rect(g,'#83c52b',x+3,y+2,3,2)
-  }
-}
-function face(x,y,t){
-  g.save();g.translate(x,y)
-  if(direction===2)g.scale(-1,1)
-  if(direction===1||direction===3)g.rotate(direction===1?Math.PI/2:-Math.PI/2)
-  const flick=t%2200<1550?6:3
-  rect(g,'#f24552',10,3,flick+1,2)
-  rect(g,'#ff6570',11+flick,2,2,1)
-  rect(g,'#ff6570',11+flick,5,2,1)
-  bevel(g,'#201022',-11,-11,24,24,5)
-  bevel(g,'#1a2318',-10,-12,22,24,4)
-  bevel(g,'#5f9e18',-10,-10,22,21,4)
-  bevel(g,'#b1e535',-10,-10,22,18,4)
-  rect(g,'#d8f54f',-7,-9,15,3)
-  rect(g,'#f5fc89',-6,-10,12,2)
-  rect(g,'#f5fc89',-8,-8,4,2)
-  bevel(g,'#fff38b',-7,4,18,6,2)
-  rect(g,'#edc147',-4,9,12,1)
-  for(let ex of [-5,5]){
-    if(t%3700>3540){
-      rect(g,'#25201b',ex,-2,5,2)
-    }else{
-      bevel(g,'#fffdda',ex-1,-6,6,8)
-      bevel(g,'#271523',ex,-5,5,7)
-      rect(g,'white',ex+1,-5,2,2)
-    }
-    rect(g,'#ff9362',ex-2,2,4,2)
-  }
-  if(t-ateAt<240)bevel(g,'#602033',1,4,5,4)
-  else{
-    rect(g,'#4c3117',1,4,1,1)
-    rect(g,'#4c3117',2,5,4,1)
-    rect(g,'#4c3117',6,4,1,1)
-  }
-  g.restore()
-}
 function draw(t) {
   g.drawImage(board,0,0)
   if(food){
@@ -204,8 +152,7 @@ function draw(t) {
     if(t%1500<1000)sparkle(g,x-13,y-6)
     rect(g,'#ffb033',x+10,y+7,2,2)
   }
-  drawBody()
-  face(snake[0][0]*step+10,snake[0][1]*step+10,t)
+  paintSnake(g,snake,direction,t,ateAt,activeSkin)
   const age=t-ateAt
   if(age<420&&flash){
     for(let i=0;i<8;i++){
@@ -237,6 +184,7 @@ sound.onclick=()=>{
 }
 byId('restart').onclick=()=>{reset();start()}
 document.addEventListener('keydown',e=>{
+  if(document.querySelector('dialog[open]'))return
   if(e.altKey||e.ctrlKey||e.metaKey)return
   const k=e.key.length===1?e.key.toLowerCase():e.key
   if(k in keys){e.preventDefault();if(!e.repeat)turn(keys[k]);return}
@@ -266,7 +214,12 @@ field.addEventListener('pointermove',e=>{
 field.onlostpointercapture=()=>origin=null
 window.addEventListener('blur',()=>{if(state==='playing')change('paused')})
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='playing')change('paused')})
-window.addEventListener('resize',()=>{if(state==='ready'&&tall!==(innerWidth/innerHeight<.8))reset()})
+window.addEventListener('resize',()=>{
+  if(state==='ready'&&tall!==(innerWidth/innerHeight<.8))reset()
+  else fitToolbar()
+})
+setupThemes()
+setupGallery()
 titleArt()
 chestnut(byId('nut').getContext('2d'))
 trophy(byId('cup').getContext('2d'))

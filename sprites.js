@@ -144,9 +144,9 @@ function buttonArt(replay) {
     for(let i=0;i<8;i++)rect(g,'#542112',12+i,7+Math.floor(i*.7),1,11-Math.floor(i*.7)*2)
   }
 }
-function frame(tall) {
+function frame(tall,compact) {
   const canvas=byId('wood'),g=canvas.getContext('2d')
-  const top=tall?41:30,h=top+(tall?308:180)+8
+  const top=compact?41:30,h=top+(tall?308:180)+8
   canvas.width=320;canvas.height=h
   bevel(g,'#240f1d',0,0,320,h,4)
   bevel(g,'#74301f',2,2,316,h-4,2)
